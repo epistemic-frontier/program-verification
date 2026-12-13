@@ -1,0 +1,12 @@
+# Reviewed inputs. A new digest requires an explanation in the change.
+[theory]
+sha256 = "94e7a101aad4d598eb3c6e8b16739ab5dafcaf13072811b34038183fd13753ba"
+
+[pybothvc]
+source = "examples/both.py"
+sha256 = "3ee044aa25a9aa49ebfdb07ae5f2964af078a876abdc5330e11b0a8e7227a93e"
+semantics = "boolean-copy-v1"
+contract = "exact-bool-conjunction-v1"
+
+[hseq]
+contract = "normal-relational-composition-v1"

@@ -1,0 +1,17 @@
+$( Expected frames only. This file is never input to proof verification. $)
+$c wff setvar |- ( ) -> /\ <-> E. T. if- , $.
+$v ph ps ch th ta x $.
+wph $f wff ph $.
+wps $f wff ps $.
+wch $f wff ch $.
+wth $f wff th $.
+wta $f wff ta $.
+vx $f setvar x $.
+pybothvc $a |- ( T. -> if- ( ph , ( ps <-> ( ph /\ ps ) ) , ( ph <-> ( ph /\ ps ) ) ) ) $.
+${
+  $d ph x $.
+  $d ta x $.
+  left $e |- ( ( ph /\ ps ) -> ch ) $.
+  right $e |- ( ( ch /\ th ) -> ta ) $.
+  hseq $a |- ( ( ph /\ E. x ( ps /\ th ) ) -> ta ) $.
+$}

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+target/
+.coverage
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/

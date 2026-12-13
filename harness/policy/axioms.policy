@@ -1,0 +1,41 @@
+$( Closed list of 21 formation, definition and inference frames from set.mm.
+   A policy declaration is never linked into the verification database. $)
+$c wff setvar |- ( ) -> -. <-> /\ \/ , if- A. E. T. $.
+$v ph ps ch x $.
+wph $f wff ph $.
+wps $f wff ps $.
+wch $f wff ch $.
+vx $f setvar x $.
+
+wn $a wff -. ph $.
+wi $a wff ( ph -> ps ) $.
+${
+  min $e |- ph $.
+  maj $e |- ( ph -> ps ) $.
+  ax-mp $a |- ps $.
+$}
+ax-1 $a |- ( ph -> ( ps -> ph ) ) $.
+ax-2 $a |- ( ( ph -> ( ps -> ch ) ) -> ( ( ph -> ps ) -> ( ph -> ch ) ) ) $.
+ax-3 $a |- ( ( -. ph -> -. ps ) -> ( ps -> ph ) ) $.
+wb $a wff ( ph <-> ps ) $.
+df-bi $a |- -. ( ( ( ph <-> ps ) -> -. ( ( ph -> ps ) -> -. ( ps -> ph ) ) )
+  -> -. ( -. ( ( ph -> ps ) -> -. ( ps -> ph ) ) -> ( ph <-> ps ) ) ) $.
+wa $a wff ( ph /\ ps ) $.
+df-an $a |- ( ( ph /\ ps ) <-> -. ( ph -> -. ps ) ) $.
+wo $a wff ( ph \/ ps ) $.
+df-or $a |- ( ( ph \/ ps ) <-> ( -. ph -> ps ) ) $.
+wif $a wff if- ( ph , ps , ch ) $.
+df-ifp $a |- ( if- ( ph , ps , ch ) <-> ( ( ph /\ ps ) \/ ( -. ph /\ ch ) ) ) $.
+wal $a wff A. x ph $.
+wtru $a wff T. $.
+wex $a wff E. x ph $.
+df-ex $a |- ( E. x ph <-> -. A. x -. ph ) $.
+${
+  premise $e |- ph $.
+  ax-gen $a |- A. x ph $.
+$}
+ax-4 $a |- ( A. x ( ph -> ps ) -> ( A. x ph -> A. x ps ) ) $.
+${
+  $d x ph $.
+  ax-5 $a |- ( ph -> A. x ph ) $.
+$}
