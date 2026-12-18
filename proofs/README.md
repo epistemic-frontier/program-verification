@@ -30,7 +30,8 @@ Inspect the full diagnostics. The tested C verifier can print a completion messa
 [hoare.mm](hoare.mm) is a self-contained extraction from the same pinned set.mm
 commit (prefix through the magma section, file-split marker comments removed).
 It adds the syntax `Hoare`, the definition `df-hoare` and the theorem
-`hoare-conseq`, then keeps the 29 `$a` and 208 `$p` closure needed for them.
+`hoare-conseq`, then additionally the sequence rule `hoare-seq` with the helper
+`hseq`. It keeps the 71 `$a` and 673 `$p` closure needed for them.
 It does not depend on the smaller `set-logic.mm` slice; it uses the set-theoretic
 part of set.mm. The two declaration-only manifests are
 [hoare.axioms.policy](../harness/policy/hoare.axioms.policy) and
@@ -39,11 +40,12 @@ part of set.mm. The two declaration-only manifests are
 ```text
 Hoare ( P , R , Q ) ≡ ∀s ∀t. ( s ∈ P ∧ s R t ) → t ∈ Q
 A ⊆ B   C ⊆ D   Hoare ( B , R , C )  ⊢  Hoare ( A , R , D )
+Hoare ( A , R , B )   Hoare ( B , S , D )  ⊢  Hoare ( A , ( S o. R ) , D )
 ```
 
-The extraction and the proof were checked with mmverify
+The extraction and the proofs were checked with mmverify
 (`uv run --locked python -m harness.hoare_check`) and with metamath-exe
-`verify proof *`. This is only a relation-level Hoare rule; nothing here yet
+`verify proof *`. These are only relation-level Hoare rules; nothing here yet
 ties it to the `imp-int-v0` state or execution relation in
 `program_verification/imp.py`.
 

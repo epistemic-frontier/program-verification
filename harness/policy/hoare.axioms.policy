@@ -1,6 +1,6 @@
 $( Extracted from:  This is the Metamath database set.mm. $)
-$( Created 18-Dec-2026 1:40 PM using "READ 'hoare_extract.mm'" then
-   "WRITE SOURCE 'hoare_policy_try.mm' /EXTRACT wn,wi,ax-mp,ax-1,ax-2,ax-3,wb,df-bi,wa,df-an,wal,cv,wceq,wex,df-ex,ax-gen,ax-4,ax-5,ax-6,ax-7,wcel,ax-8,ax-12,df-clel,wss,df-ss,wbr,whoare,df-hoare" $)
+$( Created 18-Dec-2026 1:46 PM using "READ 'hoare_full2_extract.mm'" then
+   "WRITE SOURCE 'hoare_full2_policy.mm' /EXTRACT wn,wi,ax-mp,ax-1,ax-2,ax-3,wb,df-bi,wa,df-an,wo,df-or,w3a,df-3an,wal,cv,wceq,wtru,df-tru,wfal,df-fal,wex,df-ex,ax-gen,ax-4,ax-5,ax-6,ax-7,wsb,df-sb,wcel,ax-8,ax-9,ax-12,ax-ext,cab,df-clab,df-cleq,df-clel,crab,df-rab,cvv,df-v,wss,df-ss,cdif,df-dif,cin,df-in,cun,df-un,c0,df-nul,cif,df-if,csn,df-sn,cpr,df-pr,cop,df-op,wbr,df-br,copab,df-opab,ax-sep,ax-pr,ccom,df-co,whoare,df-hoare" $)
 
 
 $(
@@ -136,12 +136,8 @@ $)
      true otherwise.  Think of the truth table for an OR gate with input ` ph `
      connected through an inverter.  After we state the axioms of propositional
      calculus ( ~ ax-1 , ~ ax-2 , ~ ax-3 , and ~ ax-mp ) and define the
-     biconditional ( ~ df-bi ), the constant true ` T. ` ( df-tru
- ~ http://us.metamath.org/mpeuni/df-tru.html
- ), and the
-     constant false ` F. ` ( df-fal
- ~ http://us.metamath.org/mpeuni/df-fal.html
- ), we will be able to prove these truth
+     biconditional ( ~ df-bi ), the constant true ` T. ` ( ~ df-tru ), and the
+     constant false ` F. ` ( ~ df-fal ), we will be able to prove these truth
      table values: ` ( ( T. -> T. ) <-> T. ) ` ( truimtru
  ~ http://us.metamath.org/mpeuni/truimtru.html
  ),
@@ -160,9 +156,7 @@ $)
      called the consequent.  In the case of ` ( ph -> ( ps -> ch ) ) ` , the
      middle ` ps ` may be informally called either an antecedent or part of the
      consequent depending on context.  Contrast with ` <-> ` ( ~ df-bi ),
-     ` /\ ` ( ~ df-an ), and ` \/ ` ( df-or
- ~ http://us.metamath.org/mpeuni/df-or.html
- ).
+     ` /\ ` ( ~ df-an ), and ` \/ ` ( ~ df-or ).
 
      This is called "material implication" and the arrow is usually read as
      "implies".  However, material implication is not identical to the meaning
@@ -344,9 +338,7 @@ $)
 
      In its most general form, a definition is simply an assertion that
      introduces a new symbol (or a new combination of existing symbols, as in
-     df-3an
- ~ http://us.metamath.org/mpeuni/df-3an.html
- ) that is eliminable and does not strengthen the existing
+     ~ df-3an ) that is eliminable and does not strengthen the existing
      language.  The latter requirement means that the set of provable
      statements not containing the new symbol (or new combination) should
      remain exactly the same after the definition is introduced.  Our
@@ -374,12 +366,8 @@ $)
      prefixing is an informal convention that means nothing to the Metamath
      proof verifier; it is just a naming convention for human readability.)
 
-     After we define the constant true ` T. ` ( df-tru
- ~ http://us.metamath.org/mpeuni/df-tru.html
- ) and the constant
-     false ` F. ` ( df-fal
- ~ http://us.metamath.org/mpeuni/df-fal.html
- ), we will be able to prove these truth table
+     After we define the constant true ` T. ` ( ~ df-tru ) and the constant
+     false ` F. ` ( ~ df-fal ), we will be able to prove these truth table
      values: ` ( ( T. <-> T. ) <-> T. ) ` ( trubitru
  ~ http://us.metamath.org/mpeuni/trubitru.html
  ),
@@ -409,17 +397,13 @@ $)
  shows this definition rewritten in an abbreviated form
      after conjunction is introduced, for easier understanding.
 
-     Contrast with ` \/ ` ( df-or
- ~ http://us.metamath.org/mpeuni/df-or.html
- ), ` -> ` ( ~ wi ), ` -/\ ` ( df-nan
+     Contrast with ` \/ ` ( ~ df-or ), ` -> ` ( ~ wi ), ` -/\ ` ( df-nan
  ~ http://us.metamath.org/mpeuni/df-nan.html
  ),
      and ` \/_ ` ( df-xor
  ~ http://us.metamath.org/mpeuni/df-xor.html
  ).  In some sense ` <-> ` returns true if two truth
-     values are equal; ` = ` ( df-cleq
- ~ http://us.metamath.org/mpeuni/df-cleq.html
- ) returns true if two classes are
+     values are equal; ` = ` ( ~ df-cleq ) returns true if two classes are
      equal.  (Contributed by NM, 27-Dec-1992.) $)
   df-bi $a |- -. ( ( ( ph <-> ps ) -> -. ( ( ph -> ps ) -> -. ( ps -> ph ) ) )
         -> -. ( -. ( ( ph -> ps ) -> -. ( ps -> ph ) ) -> ( ph <-> ps ) ) ) $.
@@ -473,11 +457,7 @@ $)
      both the left and right operand are true, the result is true; when either
      is false, the result is false.  For example, it is true that
      ` ( 2 = 2 /\ 3 = 3 ) ` .  After we define the constant true ` T. `
-     ( df-tru
- ~ http://us.metamath.org/mpeuni/df-tru.html
- ) and the constant false ` F. ` ( df-fal
- ~ http://us.metamath.org/mpeuni/df-fal.html
- ), we will be able
+     ( ~ df-tru ) and the constant false ` F. ` ( ~ df-fal ), we will be able
      to prove these truth table values: ` ( ( T. /\ T. ) <-> T. ) `
      ( truantru
  ~ http://us.metamath.org/mpeuni/truantru.html
@@ -501,9 +481,7 @@ $)
  ~ http://us.metamath.org/mpeuni/biid.html
  .  This is the justification
      for the definition, along with the fact that it introduces a new symbol
-     ` /\ ` .  Contrast with ` \/ ` ( df-or
- ~ http://us.metamath.org/mpeuni/df-or.html
- ), ` -> ` ( ~ wi ), ` -/\ `
+     ` /\ ` .  Contrast with ` \/ ` ( ~ df-or ), ` -> ` ( ~ wi ), ` -/\ `
      ( df-nan
  ~ http://us.metamath.org/mpeuni/df-nan.html
  ), and ` \/_ ` ( df-xor
@@ -511,6 +489,85 @@ $)
  ).  (Contributed by NM,
      5-Jan-1993.) $)
   df-an $a |- ( ( ph /\ ps ) <-> -. ( ph -> -. ps ) ) $.
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Logical disjunction
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
+  This section defines disjunction of two formulas, denoted by infix " ` \/ ` "
+  and read "or".  It is defined in terms of implication and negation, which is
+  possible in classical logic (but not in intuitionistic logic: see iset.mm).
+  This section contains only theorems proved without ~ df-an (theorems that are
+  proved using ~ df-an are deferred to the next section).  Basic theorems that
+  help simplifying and applying disjunction are olc
+ ~ http://us.metamath.org/mpeuni/olc.html
+ , orc
+ ~ http://us.metamath.org/mpeuni/orc.html
+ , and orcom
+ ~ http://us.metamath.org/mpeuni/orcom.html
+ .
+
+  As mentioned in the "note on definitions" in the section comment for logical
+  equivalence, all theorems in this and the previous section can be stated in
+  terms of implication and negation only.  Additionally, in classical logic
+  (but not in intuitionistic logic: see iset.mm), it is also possible to
+  translate conjunction into disjunction and conversely via the De Morgan law
+  anor
+ ~ http://us.metamath.org/mpeuni/anor.html
+ : conjunction and disjunction are dual connectives.  Either is
+  sufficient to develop all propositional calculus of the logic (together with
+  implication and negation).  In practice, conjunction is more efficient, its
+  big advantage being the possibility to use it to group antecedents in a
+  convenient way, using imp
+ ~ http://us.metamath.org/mpeuni/imp.html
+ and ex
+ ~ http://us.metamath.org/mpeuni/ex.html
+ as noted in the previous section.
+
+  An illustration of the conservativity of ~ df-an is given by orim12dALT
+ ~ http://us.metamath.org/mpeuni/orim12dALT.html
+ ,
+  which is an alternate proof of orim12d
+ ~ http://us.metamath.org/mpeuni/orim12d.html
+ not using ~ df-an .
+
+$)
+
+  $( Declare connectives for disjunction ("or"). $)
+  $c \/ $.
+
+  $( Extend wff definition to include disjunction ("or"). $)
+  wo $a wff ( ph \/ ps ) $.
+
+  $( Define disjunction (logical "or").  Definition of [Margaris] p. 49.  When
+     the left operand, right operand, or both are true, the result is true;
+     when both sides are false, the result is false.  For example, it is true
+     that ` ( 2 = 3 \/ 4 = 4 ) ` ( ~ ex-or ).  After we define the constant
+     true ` T. ` ( ~ df-tru ) and the constant false ` F. ` ( ~ df-fal ), we
+     will be able to prove these truth table values:
+     ` ( ( T. \/ T. ) <-> T. ) ` ( truortru
+ ~ http://us.metamath.org/mpeuni/truortru.html
+ ), ` ( ( T. \/ F. ) <-> T. ) `
+     ( truorfal
+ ~ http://us.metamath.org/mpeuni/truorfal.html
+ ), ` ( ( F. \/ T. ) <-> T. ) ` ( falortru
+ ~ http://us.metamath.org/mpeuni/falortru.html
+ ), and
+     ` ( ( F. \/ F. ) <-> F. ) ` ( falorfal
+ ~ http://us.metamath.org/mpeuni/falorfal.html
+ ).
+
+     Contrast with ` /\ ` ( ~ df-an ), ` -> ` ( ~ wi ), ` -/\ ` ( df-nan
+ ~ http://us.metamath.org/mpeuni/df-nan.html
+ ),
+     and ` \/_ ` ( df-xor
+ ~ http://us.metamath.org/mpeuni/df-xor.html
+ ).  (Contributed by NM, 27-Dec-1992.) $)
+  df-or $a |- ( ( ph \/ ps ) <-> ( -. ph -> ps ) ) $.
 
 
 
@@ -525,14 +582,34 @@ $(
  ~ http://us.metamath.org/mpeuni/df-ifp.html
  ).  It is the analogue for
   propositions of the conditional operator for classes, denoted by
-  ` if ( ph , A , B ) ` (see df-if
- ~ http://us.metamath.org/mpeuni/df-if.html
- ).
+  ` if ( ph , A , B ) ` (see ~ df-if ).
 
 $)
 
   $( Comma.  Also used later for adders, pairs, tuples, etc. $)
   $c , $.
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Abbreviated conjunction and disjunction of three wff's
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( Extend wff definition to include three-way conjunction ('and'). $)
+  w3a $a wff ( ph /\ ps /\ ch ) $.
+
+
+  $( Define conjunction ('and') of three wff's.  Definition *4.34 of
+     [WhiteheadRussell] p. 118.  This abbreviation reduces the number of
+     parentheses and emphasizes that the order of bracketing is not important
+     by virtue of the associative law anass
+ ~ http://us.metamath.org/mpeuni/anass.html
+ .  (Contributed by NM,
+     8-Apr-1994.) $)
+  df-3an $a |- ( ( ph /\ ps /\ ch ) <-> ( ( ph /\ ps ) /\ ch ) ) $.
+
 
 
 
@@ -550,9 +627,7 @@ $(
 
   Even though it is not ordinarily part of propositional calculus, the
   universal quantifier ` A. ` is introduced here so that the soundness of
-  Definition df-tru
- ~ http://us.metamath.org/mpeuni/df-tru.html
- can be checked by the same algorithm that is used for
+  Definition ~ df-tru can be checked by the same algorithm that is used for
   predicate calculus.  Its first real use is in Definition ~ df-ex in the
   predicate calculus section below.  For those who want propositional calculus
   to be self-contained, i.e., to use wff variables only, the alternate
@@ -595,9 +670,7 @@ $(
 
   Even though it is not ordinarily part of propositional calculus, the equality
   predicate ` = ` is introduced here so that the soundness of definition
-  df-tru
- ~ http://us.metamath.org/mpeuni/df-tru.html
- can be checked by the same algorithm as is used for predicate
+  ~ df-tru can be checked by the same algorithm as is used for predicate
   calculus.  Its first real use is in Theorem weq
  ~ http://us.metamath.org/mpeuni/weq.html
  in the predicate calculus
@@ -623,9 +696,7 @@ $)
     $( This syntax construction states that a variable ` x ` , which has been
        declared to be a setvar variable by $f statement vx, is also a class
        expression.  This can be justified informally as follows.  We know that
-       the class builder ` { y | y e. x } ` is a class by cab
- ~ http://us.metamath.org/mpeuni/cab.html
- .  Since (when
+       the class builder ` { y | y e. x } ` is a class by ~ cab .  Since (when
        ` y ` is distinct from ` x ` ) we have ` x = { y | y e. x } ` by
        cvjust
  ~ http://us.metamath.org/mpeuni/cvjust.html
@@ -637,13 +708,7 @@ $)
        While it is tempting and perhaps occasionally useful to view ~ cv as a
        "type conversion" from a setvar variable to a class variable, keep in
        mind that ~ cv is intrinsically no different from any other
-       class-building syntax such as cab
- ~ http://us.metamath.org/mpeuni/cab.html
- , cun
- ~ http://us.metamath.org/mpeuni/cun.html
- , or c0
- ~ http://us.metamath.org/mpeuni/c0.html
- .
+       class-building syntax such as ~ cab , ~ cun , or ~ c0 .
 
        For a general discussion of the theory of classes and the role of ~ cv ,
        see ~ mmset.html#class .
@@ -687,12 +752,74 @@ $)
  or ~ wceq , although mathematically it makes no difference.
        The class variables ` A ` and ` B ` are introduced temporarily for the
        purpose of this definition but otherwise not used in predicate calculus.
-       See df-cleq
- ~ http://us.metamath.org/mpeuni/df-cleq.html
- for more information on the set theory usage of
+       See ~ df-cleq for more information on the set theory usage of
        ~ wceq .) $)
     wceq $a wff A = B $.
   $}
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  The true constant
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  $c T. $.
+
+  $( The constant ` T. ` is a wff. $)
+  wtru $a wff T. $.
+
+  ${
+    $v x $.
+
+    $( Temporary declarations of ` x ` and ` y ` for local use by ~ df-tru .
+       These will be redeclared globally in the predicate calculus section. $)
+    vx.tru $f setvar x $.
+
+
+
+    $( Definition of the truth value "true", or "verum", denoted by ` T. ` .
+       In this definition, an instance of id
+ ~ http://us.metamath.org/mpeuni/id.html
+ is used as the definiens,
+       although any tautology, such as an axiom, can be used in its place.
+       This particular instance of id
+ ~ http://us.metamath.org/mpeuni/id.html
+ was chosen so this definition can be
+       checked by the same algorithm that is used for predicate calculus.  This
+       definition should be referenced directly only by tru
+ ~ http://us.metamath.org/mpeuni/tru.html
+ , and other
+       proofs should use tru
+ ~ http://us.metamath.org/mpeuni/tru.html
+ instead of this definition, since there are many
+       alternate ways to define ` T. ` .  (Contributed by Anthony Hart,
+       13-Oct-2010.)  (Revised by NM, 11-Jul-2019.)  Use tru
+ ~ http://us.metamath.org/mpeuni/tru.html
+ instead.
+       (New usage is discouraged.) $)
+    df-tru $a |- ( T. <-> ( A. x x = x -> A. x x = x ) ) $.
+
+  $}
+
+
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  The false constant
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  $c F. $.
+
+  $( The constant ` F. ` is a wff. $)
+  wfal $a wff F. $.
+
+  $( Definition of the truth value "false", or "falsum", denoted by ` F. ` .
+     See also ~ df-tru .  (Contributed by Anthony Hart, 22-Oct-2010.) $)
+  df-fal $a |- ( F. <-> -. T. ) $.
+
 
 
 
@@ -746,16 +873,12 @@ $(
 
   Our version of Tarski's system S2 consists of propositional calculus
   ( ~ ax-mp , ~ ax-1 , ~ ax-2 , ~ ax-3 ) plus ~ ax-gen , ~ ax-4 , ~ ax-5 ,
-  ~ ax-6 , ~ ax-7 , ~ ax-8 , and ax-9
- ~ http://us.metamath.org/mpeuni/ax-9.html
- .  The last three are equality axioms
+  ~ ax-6 , ~ ax-7 , ~ ax-8 , and ~ ax-9 .  The last three are equality axioms
   that represent three sub-schemes of Tarski's scheme B8.  Due to its
   side-condition ("where ` ph ` is an atomic formula and ` ps ` is obtained by
   replacing an occurrence of the variable ` x ` by the variable ` y ` "), we
   cannot represent his B8 directly without greatly complicating our scheme
-  language, but the simpler schemes ~ ax-7 , ~ ax-8 , and ax-9
- ~ http://us.metamath.org/mpeuni/ax-9.html
- are sufficient
+  language, but the simpler schemes ~ ax-7 , ~ ax-8 , and ~ ax-9 are sufficient
   for set theory and much easier to work with.
 
   Tarski's system is exactly equivalent to the traditional axiom system in most
@@ -802,9 +925,7 @@ $(
   Universal quantifier (continued); define "exists" and "not free"
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
-  The universal quantifier was introduced above in ~ wal for use by df-tru
- ~ http://us.metamath.org/mpeuni/df-tru.html
- .
+  The universal quantifier was introduced above in ~ wal for use by ~ df-tru .
   See the comments in that section.  In this section, we continue with the
   first "real" use of it.
 
@@ -814,7 +935,7 @@ $)
   $v x $.
   $v y $.
   $v z $.
-
+  $v w $.
   $v v $.
   $v u $.
   $v t $.
@@ -824,7 +945,8 @@ $)
   vy $f setvar y $.
   $( Let ` z ` be an individual variable. $)
   vz $f setvar z $.
-
+  $( Let ` w ` be an individual variable. $)
+  vw $f setvar w $.
   $( Let ` v ` be an individual variable. $)
   vv $f setvar v $.
   $( Let ` u ` be an individual variable. $)
@@ -1038,6 +1160,128 @@ $)
 
 $(
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Define proper substitution
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+
+  $c [ $.  $( Left bracket $)
+  $c / $.  $( Slash. $)
+  $c ] $.
+
+  $( Extend wff definition to include proper substitution.  Read:  "the wff
+     that results when ` y ` is properly substituted for ` x ` in wff ` ph ` ".
+     (Contributed by NM, 24-Jan-2006.) $)
+  wsb $a wff [ y / x ] ph $.
+
+  ${
+    $d x y z $.  $d t y z $.  $d ph y z $.
+    sbjust.1 $e |- ( A. y ( y = t -> A. x ( x = y -> ph ) ) <->
+                     A. z ( z = t -> A. x ( x = z -> ph ) ) ) $.
+    $( Define proper substitution.  For our notation, we use ` [ t / x ] ph `
+       to mean "the wff that results from the proper substitution of ` t ` for
+       ` x ` in the wff ` ph ` ".  That is, ` t ` properly replaces ` x ` .
+       For example, ` [ t / x ] z e. x ` is the same as ` z e. t ` (when ` x `
+       and ` z ` are distinct), as shown in elsb2
+ ~ http://us.metamath.org/mpeuni/elsb2.html
+ .
+
+       Our notation was introduced in Haskell B. Curry's _Foundations of
+       Mathematical Logic_ (1977), p. 316 and is frequently used in textbooks
+       of lambda calculus and combinatory logic.  This notation improves the
+       common but ambiguous notation, " ` ph ( t ) ` is the wff that results
+       when ` t ` is properly substituted for ` x ` in ` ph ( x ) ` ".  For
+       example, if the original ` ph ( x ) ` is ` x = t ` , then ` ph ( t ) `
+       is ` t = t ` , from which we obtain that ` ph ( x ) ` is ` x = x ` .  So
+       what exactly does ` ph ( x ) ` mean?  Curry's notation solves this
+       problem.
+
+       A very similar notation, namely ` ( y | x ) ph ` , was introduced in
+       Bourbaki's Set Theory (Chapter 1, Description of Formal Mathematic,
+       1953).
+
+       In most books, proper substitution has a somewhat complicated recursive
+       definition with multiple cases based on the occurrences of free and
+       bound variables in the wff.  Instead, we use a single formula that is
+       exactly equivalent and gives us a direct definition.  We later prove
+       that our definition has the properties we expect of proper substitution
+       (see Theorems sbequ
+ ~ http://us.metamath.org/mpeuni/sbequ.html
+ , sbcom2
+ ~ http://us.metamath.org/mpeuni/sbcom2.html
+ and sbid2v
+ ~ http://us.metamath.org/mpeuni/sbid2v.html
+ ).
+
+       Note that our definition is valid even when ` x ` and ` t ` are replaced
+       with the same variable, as sbid
+ ~ http://us.metamath.org/mpeuni/sbid.html
+ shows.  We achieve this by applying
+       twice Tarski's definition sb6
+ ~ http://us.metamath.org/mpeuni/sb6.html
+ which is valid for disjoint variables,
+       and introducing a dummy variable ` y ` which isolates ` x ` from ` t ` ,
+       as in dfsb7
+ ~ http://us.metamath.org/mpeuni/dfsb7.html
+ with respect to sb5
+ ~ http://us.metamath.org/mpeuni/sb5.html
+ .  We can also achieve this by
+       having ` x ` free in the first conjunct and bound in the second, as the
+       alternate definition dfsb1
+ ~ http://us.metamath.org/mpeuni/dfsb1.html
+ shows.  Another version that mixes free and
+       bound variables is dfsb3
+ ~ http://us.metamath.org/mpeuni/dfsb3.html
+ .  When ` x ` and ` t ` are distinct, we can
+       express proper substitution with the simpler expressions of sb5
+ ~ http://us.metamath.org/mpeuni/sb5.html
+ and
+       sb6
+ ~ http://us.metamath.org/mpeuni/sb6.html
+ .
+
+       Note that the occurrences of a given variable in the definiens are
+       either all bound ( ` x , y ` ) or all free ( ` t ` ).  Also note that
+       the definiens uses only primitive symbols.
+
+       This double level definition will make several proofs using it appear as
+       doubled.  Alternately, one could often first prove as a lemma the same
+       theorem with a disjoint variable condition on the substitute and the
+       substituted variables, and then prove the original theorem by applying
+       this lemma twice in a row.
+
+       The hypothesis asserts that the definition is independent of the
+       particular choice of the dummy variable ` y ` .  Without this
+       hypothesis, sbjust
+ ~ http://us.metamath.org/mpeuni/sbjust.html
+ would be derivable from propositional axioms alone:
+       one could apply the definiens for ` [ t / x ] ph ` twice, using
+       different dummy variables ` y ` and ` z ` , and then invoke bitr3i
+ ~ http://us.metamath.org/mpeuni/bitr3i.html
+ to
+       establish their equivalence.  This would jeopardize the independence of
+       axioms, as demonstrated in an analoguous situation involving ~ df-ss to
+       prove ~ ax-8 (see ~ in-ax8 ).
+
+       Prefer dfsb
+ ~ http://us.metamath.org/mpeuni/dfsb.html
+ unless you can prove the hypothesis from fewer axioms in
+       special cases, see sbt
+ ~ http://us.metamath.org/mpeuni/sbt.html
+ .  (Contributed by NM, 10-May-1993.)  Revised
+       from the original definition dfsb1
+ ~ http://us.metamath.org/mpeuni/dfsb1.html
+ .  (Revised by BJ, 22-Dec-2020.)
+       Add the justification hypothesis.  (Revised by Wolf Lammen,
+       4-Feb-2026.) $)
+    df-sb $a |- ( [ t / x ] ph <-> A. y ( y = t -> A. x ( x = y -> ph ) ) ) $.
+  $}
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
   Membership predicate
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 $)
@@ -1064,9 +1308,7 @@ $)
        definitions.  This is done to prevent ambiguity that would complicate
        some Metamath parsers.  The class variables ` A ` and ` B ` are
        introduced temporarily for the purpose of this definition but otherwise
-       not used in predicate calculus.  See df-clab
- ~ http://us.metamath.org/mpeuni/df-clab.html
- for more information on
+       not used in predicate calculus.  See ~ df-clab for more information on
        the set theory usage of ~ wcel . $)
     wcel $a wff A e. B $.
   $}
@@ -1111,6 +1353,41 @@ $)
  instead.
      (New usage is discouraged.) $)
   ax-8 $a |- ( x = y -> ( x e. z -> y e. z ) ) $.
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Axiom scheme ax-9 (Right Equality for Binary Predicate)
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( Axiom of Right Equality for Binary Predicate.  One of the equality and
+     substitution axioms for a non-logical predicate in our predicate calculus
+     with equality.  It substitutes equal variables into the right-hand side of
+     an arbitrary binary predicate ` e. ` , which we will use for the set
+     membership relation when set theory is introduced.  This axiom scheme is a
+     sub-scheme of Axiom Scheme B8 of system S2 of [Tarski], p. 75, whose
+     general form cannot be represented with our notation.  Also appears as
+     Axiom scheme C13' in [Megill] p. 448 (p. 16 of the preprint).
+
+     We prove in ax9
+ ~ http://us.metamath.org/mpeuni/ax9.html
+ that this axiom can be recovered from its weakened
+     version ax9v
+ ~ http://us.metamath.org/mpeuni/ax9v.html
+ where ` x ` and ` y ` are assumed to be disjoint variables.
+     In particular, the only theorem referencing ~ ax-9 should be ax9v
+ ~ http://us.metamath.org/mpeuni/ax9v.html
+ .  See
+     the comment of ax9v
+ ~ http://us.metamath.org/mpeuni/ax9v.html
+ for more details on these matters.  (Contributed by
+     NM, 21-Jun-1993.)  (Revised by BJ, 7-Dec-2020.)  Use ax9
+ ~ http://us.metamath.org/mpeuni/ax9.html
+ instead.
+     (New usage is discouraged.) $)
+  ax-9 $a |- ( x = y -> ( z e. x -> z e. y ) ) $.
 
 
 
@@ -1239,13 +1516,68 @@ $(
 $)
 
 
-
-
 $(
 #*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
   ZF Set Theory - start with the Axiom of Extensionality
 #*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
 $)
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Introduce the Axiom of Extensionality
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  ${
+    $d x y z $.
+    $( Axiom of extensionality.  An axiom of Zermelo-Fraenkel set theory.  It
+       states that two sets are identical if they contain the same elements.
+       Axiom Ext of [BellMachover] p. 461.  Its converse is a theorem of
+       predicate logic, elequ2g
+ ~ http://us.metamath.org/mpeuni/elequ2g.html
+ .
+
+       Set theory can also be formulated with a _single_ primitive predicate
+       ` e. ` on top of traditional predicate calculus _without_ equality.  In
+       that case the Axiom of Extensionality becomes
+       ` ( A. w ( w e. x <-> w e. y ) -> ( x e. z -> y e. z ) ) ` , and
+       equality ` x = y ` is _defined_ as ` A. w ( w e. x <-> w e. y ) ` .  All
+       of the usual axioms of equality then become theorems of set theory.
+       See, for example, Axiom 1 of [TakeutiZaring] p. 8.
+
+       To use the above "equality-free" version of Extensionality with
+       Metamath's predicate calculus axioms, we would rewrite all axioms
+       involving equality with equality expanded according to the above
+       definition.  Some of those axioms may be provable from ax-ext and would
+       become redundant, but this hasn't been studied carefully.
+
+       _General remarks_:  Our set theory axioms are presented using defined
+       connectives ( ` <-> ` , ` E. ` , etc.) for convenience.  However, it is
+       implicitly understood that the actual axioms use only the primitive
+       connectives ` -> ` , ` -. ` , ` A. ` , ` = ` , and ` e. ` .  It is
+       straightforward to establish the equivalence between the actual axioms
+       and the ones we display, and we will not do so.
+
+       It is important to understand that strictly speaking, all of our set
+       theory axioms are really schemes that represent an infinite number of
+       actual axioms.  This is inherent in the design of Metamath
+       ("metavariable math"), which manipulates only metavariables.  For
+       example, the metavariable ` x ` in ~ ax-ext can represent any actual
+       variable _v1_, _v2_, _v3_,... .  Distinct variable restrictions ($d)
+       prevent us from substituting say _v1_ for both ` x ` and ` z ` .  This
+       is in contrast to typical textbook presentations that present actual
+       axioms (except for Replacement ax-rep
+ ~ http://us.metamath.org/mpeuni/ax-rep.html
+ , which involves a wff
+       metavariable).  In practice, though, the theorems and proofs are
+       essentially the same.  The $d restrictions make each of the infinite
+       axioms generated by the ~ ax-ext scheme exactly logically equivalent to
+       each other and in particular to the actual axiom of the textbook
+       version.  (Contributed by NM, 21-May-1993.) $)
+    ax-ext $a |- ( A. z ( z e. x <-> z e. y ) -> x = y ) $.
+
+  $}
 
 
 
@@ -1256,6 +1588,118 @@ $(
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 $)
 
+  $( Declare new constants used in class abstractions. $)
+  $c { $.  $( Left brace $)
+  $c | $.  $( Vertical bar $)
+  $c } $.
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Class abstractions
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  $( Introduce the class abstraction (or class builder) notation:
+     ` { x | ph } ` is the class of sets ` x ` such that ` ph ( x ) ` is true.
+     A setvar variable can be expressed as a class abstraction per Theorem
+     cvjust
+ ~ http://us.metamath.org/mpeuni/cvjust.html
+ , justifying the substitution of class variables for setvar
+     variables via the use of ~ cv . $)
+  cab $a class { x | ph } $.
+
+  $( Define class abstractions, that is, classes of the form ` { y | ph } ` ,
+     which is read "the class of sets ` y ` such that ` ph ( y ) ` ".
+
+     A few remarks are in order:
+
+     1.  The axiomatic statement ~ df-clab does not define the class
+     abstraction ` { y | ph } ` itself, that is, it does not have the form
+     ` |- { y | ph } = ... ` that a standard definition should have (for a good
+     reason: equality itself has not yet been defined or axiomatized for class
+     abstractions; it is defined later in ~ df-cleq ).  Instead, ~ df-clab has
+     the form ` |- ( x e. { y | ph } <-> ... ) ` , meaning that it only defines
+     what it means for a setvar to be a member of a class abstraction.  As a
+     consequence, one can say that ~ df-clab defines class abstractions if and
+     only if a class abstraction is completely determined by which elements
+     belong to it, which is the content of the axiom of extensionality
+     ~ ax-ext .  Therefore, ~ df-clab can be considered a definition only in
+     systems that can prove ~ ax-ext (and the necessary first-order logic).
+
+     2.  As in all definitions, the definiendum (the left-hand side of the
+     biconditional) has no disjoint variable conditions.  In particular, the
+     setvar variables ` x ` and ` y ` need not be distinct, and the formula
+     ` ph ` may depend on both ` x ` and ` y ` .  This is necessary, as with
+     all definitions, since if there was for instance a disjoint variable
+     condition on ` x , y ` , then one could not do anything with expressions
+     like ` x e. { x | ph } ` which are sometimes useful to shorten proofs
+     (because of abid
+ ~ http://us.metamath.org/mpeuni/abid.html
+ ).  Most often, however, ` x ` does not occur in
+     ` { y | ph } ` and ` y ` is free in ` ph ` .
+
+     3.  Remark 1 stresses that ~ df-clab does not have the standard form of a
+     definition for a class, but one could be led to think it has the standard
+     form of a definition for a formula.  However, it also fails that test
+     since the membership predicate ` e. ` has already appeared earlier
+     (outside of syntax e.g. in ~ ax-8 ).  Indeed, the definiendum extends, or
+     "overloads", the membership predicate ` e. ` from formulas of the form
+     "setvar ` e. ` setvar" to formulas of the form "setvar ` e. ` class
+     abstraction".  This is possible because of ~ wcel and ~ cab , and it can
+     be called an "extension" of the membership predicate because of wel
+ ~ http://us.metamath.org/mpeuni/wel.html
+ ,
+     whose proof uses ~ cv .  An _a posteriori_ justification for ~ cv is given
+     by cvjust
+ ~ http://us.metamath.org/mpeuni/cvjust.html
+ , stating that every setvar can be written as a class
+     abstraction (though conversely not every class abstraction is a set, as
+     illustrated by Russell's paradox ru
+ ~ http://us.metamath.org/mpeuni/ru.html
+ ).
+
+     4.  Proof techniques.  Because class variables can be substituted with
+     compound expressions and setvar variables cannot, it is often useful to
+     convert a theorem containing a free setvar variable to a more general
+     version with a class variable.  This is done with theorems such as
+     vtoclg
+ ~ http://us.metamath.org/mpeuni/vtoclg.html
+ which is used, for example, to convert elirrv
+ ~ http://us.metamath.org/mpeuni/elirrv.html
+ to elirr
+ ~ http://us.metamath.org/mpeuni/elirr.html
+ .
+
+     5.  Definition or axiom?  The question arises with the three axiomatic
+     statements introducing classes, ~ df-clab , ~ df-cleq , and ~ df-clel , to
+     decide if they qualify as definitions or if they should be called axioms.
+     Under the strict definition of "definition" (see ~ conventions ), they are
+     not definitions (see Remarks 1 and 3 above, and similarly for ~ df-cleq
+     and ~ df-clel ).  One could be less strict and decide to call "definition"
+     every axiomatic statement which provides an eliminable and conservative
+     extension of the considered axiom system.  But the notion of
+     conservativity may be given two different meanings in set.mm, due to the
+     difference between the "scheme level" of set.mm and the "object level" of
+     classical treatments.  For a proof that these three axiomatic statements
+     yield an eliminable and weakly (that is, object-level) conservative
+     extension of FOL= plus ~ ax-ext , see Appendix of [Levy] p. 357.
+
+     6.  References and history.  The concept of class abstraction dates back
+     to at least Frege, and is used by Whitehead and Russell.  This definition
+     is Definition 2.1 of [Quine] p. 16 and Axiom 4.3.1 of [Levy] p. 12.  It is
+     called the "axiom of class comprehension" by [Levy] p. 358, who treats the
+     theory of classes as an extralogical extension to predicate logic and set
+     theory axioms.  He calls the construction ` { y | ph } ` a "class term".
+     For a full description of how classes are introduced and how to recover
+     the primitive language, see the books of Quine and Levy (and the comment
+     of eqabb
+ ~ http://us.metamath.org/mpeuni/eqabb.html
+ for a quick overview).  For a general discussion of the theory
+     of classes, see ~ mmset.html#class .  (Contributed by NM, 26-May-1993.)
+     (Revised by BJ, 19-Aug-2023.) $)
+  df-clab $a |- ( x e. { y | ph } <-> [ x / y ] ph ) $.
+
 
 
 
@@ -1264,9 +1708,7 @@ $(
   Class equality
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
 
-  This section introduces class equality in df-cleq
- ~ http://us.metamath.org/mpeuni/df-cleq.html
- .
+  This section introduces class equality in ~ df-cleq .
 
   Note that apart from the local introduction of class variables to state the
   syntax axioms ~ wceq and ~ wcel , this section is the first to use class
@@ -1298,6 +1740,49 @@ $)
   vs $f setvar s $.
 
 
+  ${
+    $d x y z t u v A $.  $d x y z t u v B $.
+    df-cleq.1 $e |- ( y = z <-> A. u ( u e. y <-> u e. z ) ) $.
+    df-cleq.2 $e |- ( t = t <-> A. v ( v e. t <-> v e. t ) ) $.
+    $( Define the equality connective between classes.  Definition 2.7 of
+       [Quine] p. 18.  Also Definition 4.5 of [TakeutiZaring] p. 13; Chapter 4
+       provides its justification and methods for eliminating it.  Note that
+       its elimination will not necessarily result in a single wff in the
+       original language but possibly a "scheme" of wffs.
+
+       The hypotheses express that all instances of the conclusion where class
+       variables are replaced with setvar variables hold.  Therefore, this
+       definition merely extends to class variables something that is true for
+       setvar variables, hence is conservative.  This is only a proof sketch of
+       conservativity; for details see Appendix of [Levy] p. 357.  This is the
+       reason why we call this axiomatic statement a "definition", even though
+       it does not have the usual form of a definition.  If we required a
+       definition to have the usual form, we would call ~ df-cleq an axiom.
+
+       See also comments under ~ df-clab , ~ df-clel , and eqabb
+ ~ http://us.metamath.org/mpeuni/eqabb.html
+ .
+
+       In the form of dfcleq
+ ~ http://us.metamath.org/mpeuni/dfcleq.html
+ , this is called the "axiom of extensionality"
+       by [Levy] p. 338, who treats the theory of classes as an extralogical
+       extension to our logic and set theory axioms.
+
+       While the three class definitions ~ df-clab , ~ df-cleq , and ~ df-clel
+       are eliminable and conservative and thus meet the requirements for sound
+       definitions, they are technically axioms in that they do not satisfy the
+       requirements for the current definition checker.  The proofs of
+       conservativity require external justification that is beyond the scope
+       of the definition checker.
+
+       For a general discussion of the theory of classes, see
+       ~ mmset.html#class .  (Contributed by NM, 15-Sep-1993.)  (Revised by BJ,
+       24-Jun-2019.) $)
+    df-cleq $a |- ( A = B <-> A. x ( x e. A <-> x e. B ) ) $.
+  $}
+
+
 
 
 $(
@@ -1324,11 +1809,7 @@ $)
        it does not have the usual form of a definition.  If we required a
        definition to have the usual form, we would call ~ df-clel an axiom.
 
-       See also comments under df-clab
- ~ http://us.metamath.org/mpeuni/df-clab.html
- , df-cleq
- ~ http://us.metamath.org/mpeuni/df-cleq.html
- , and eqabb
+       See also comments under ~ df-clab , ~ df-cleq , and eqabb
  ~ http://us.metamath.org/mpeuni/eqabb.html
  .
 
@@ -1345,11 +1826,7 @@ $)
        the theory of classes as an extralogical extension to our logic and set
        theory axioms.
 
-       While the three class definitions df-clab
- ~ http://us.metamath.org/mpeuni/df-clab.html
- , df-cleq
- ~ http://us.metamath.org/mpeuni/df-cleq.html
- , and ~ df-clel
+       While the three class definitions ~ df-clab , ~ df-cleq , and ~ df-clel
        are eliminable and conservative and thus meet the requirements for sound
        definitions, they are technically axioms in that they do not satisfy the
        requirements for the current definition checker.  The proofs of
@@ -1361,6 +1838,88 @@ $)
        27-Jun-2019.) $)
     df-clel $a |- ( A e. B <-> E. x ( x = A /\ x e. B ) ) $.
   $}
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Restricted quantification
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Restricted class abstraction
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  $( Extend class notation to include the restricted class abstraction (class
+     builder). $)
+  crab $a class { x e. A | ph } $.
+
+  $( Define a restricted class abstraction (class builder): ` { x e. A | ph } `
+     is the class of all sets ` x ` in ` A ` such that ` ph ( x ) ` is true.
+     Definition of [TakeutiZaring] p. 20.
+
+     For the interpretation given in the previous paragraph to be correct, we
+     need to assume ` F/_ x A ` , which is the case as soon as ` x ` and ` A `
+     are disjoint, which is generally the case.  If ` A ` were to depend on
+     ` x ` , then the interpretation would be less obvious (think of the two
+     extreme cases ` A = { x } ` and ` A = x ` , for instance).  See also
+     df-ral
+ ~ http://us.metamath.org/mpeuni/df-ral.html
+ .  (Contributed by NM, 22-Nov-1994.) $)
+  df-rab $a |- { x e. A | ph } = { x | ( x e. A /\ ph ) } $.
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  The universal class
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( Declare the symbol for the universal class. $)
+  $c _V $.
+
+  $( Extend class notation to include the universal class symbol. $)
+  cvv $a class _V $.
+
+
+  $( Define the universal class.  Definition 5.20 of [TakeutiZaring] p. 21.
+     Also Definition 2.9 of [Quine] p. 19.  The class ` _V ` can be described
+     as the "class of all sets"; vprc
+ ~ http://us.metamath.org/mpeuni/vprc.html
+ proves that ` _V ` is not itself a set
+     in ZF. We will frequently use the expression ` A e. _V ` as a short way to
+     say " ` A ` is a set", and isset
+ ~ http://us.metamath.org/mpeuni/isset.html
+ proves that this expression has the
+     same meaning as ` E. x x = A ` .
+
+     In well-founded set theories without urelements, like ZF, the class ` _V `
+     is equal to the von Neumann universe.  However, the letter "V" does not
+     stand for "von Neumann".  The letter "V" was used earlier by Peano in 1889
+     for the universe of sets, where the letter V is derived from the Latin
+     word "Verum", referring to the true truth constant ` T. ` .  Peano's
+     notation ` _V ` was adopted by Whitehead and Russell in Principia
+     Mathematica for the class of all sets in 1910.
+
+     The class constant ` _V ` is the first class constant introduced in this
+     database.  As a constant, as opposed to a variable, it cannot be
+     substituted with anything, and in particular it is not part of any
+     disjoint variable condition.
+
+     For a general discussion of the theory of classes, see
+     ~ mmset.html#class .  See dfv2
+ ~ http://us.metamath.org/mpeuni/dfv2.html
+ for an alternate definition.
+     (Contributed by NM, 26-May-1993.) $)
+  df-v $a |- _V = { x | x = x } $.
 
 
 
@@ -1445,6 +2004,344 @@ $)
 
 $(
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Basic operations on classes
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  The difference of two classes
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  $c \ $.
+
+  $( Syntax for the difference of two classes. $)
+  cdif $a class ( A \ B ) $.
+
+
+  ${
+    $d x A $.  $d x B $.
+    $( Define class difference, also called relative complement.  Definition
+       5.12 of [TakeutiZaring] p. 20.  For example,
+       ` ( { 1 , 3 } \ { 1 , 8 } ) = { 3 } ` ( ~ ex-dif ).  Contrast this
+       operation with union ` ( A u. B ) ` ( ~ df-un ) and intersection
+       ` ( A i^i B ) ` ( ~ df-in ).  Several notations are used in the
+       literature; we chose the ` \ ` convention used in Definition 5.3 of
+       [Eisenberg] p. 67 instead of the more common minus sign to reserve the
+       latter for later use in, e.g., arithmetic.  We will use the
+       terminology " ` A ` excludes ` B ` " to mean ` A \ B ` .  We will
+       use " ` B ` is removed from ` A ` " to mean ` A \ { B } ` i.e. the
+       removal of an element or equivalently the exclusion of a singleton.
+       (Contributed by NM, 29-Apr-1994.) $)
+    df-dif $a |- ( A \ B ) = { x | ( x e. A /\ -. x e. B ) } $.
+  $}
+
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  The intersection of two classes
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  $c i^i $.
+
+  $( Syntax for the intersection of two classes. $)
+  cin $a class ( A i^i B ) $.
+
+
+  ${
+    $d x A $.  $d x B $.
+    $( Define the intersection of two classes.  Definition 5.6 of
+       [TakeutiZaring] p. 16.  For example,
+       ` ( { 1 , 3 } i^i { 1 , 8 } ) = { 1 } ` ( ~ ex-in ).  Contrast this
+       operation with union ` ( A u. B ) ` ( ~ df-un ) and difference
+       ` ( A \ B ) ` ( ~ df-dif ).  For alternate definitions in terms of class
+       difference, requiring no dummy variables, see dfin2
+ ~ http://us.metamath.org/mpeuni/dfin2.html
+ and dfin4
+ ~ http://us.metamath.org/mpeuni/dfin4.html
+ .  For
+       intersection defined in terms of union, see dfin3
+ ~ http://us.metamath.org/mpeuni/dfin3.html
+ .  (Contributed by
+       NM, 29-Apr-1994.) $)
+    df-in $a |- ( A i^i B ) = { x | ( x e. A /\ x e. B ) } $.
+
+  $}
+
+
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  The union of two classes
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  $c u. $.
+
+  $( Syntax for the union of two classes. $)
+  cun $a class ( A u. B ) $.
+
+
+  ${
+    $d x A $.  $d x B $.
+    $( Define the union of two classes.  Definition 5.6 of [TakeutiZaring]
+       p. 16.  For example, ` ( { 1 , 3 } u. { 1 , 8 } ) = { 1 , 3 , 8 } `
+       ( ~ ex-un ).  Contrast this operation with difference ` ( A \ B ) `
+       ( ~ df-dif ) and intersection ` ( A i^i B ) ` ( ~ df-in ).  For an
+       alternate definition in terms of class difference, requiring no dummy
+       variables, see dfun2
+ ~ http://us.metamath.org/mpeuni/dfun2.html
+ .  For union defined in terms of intersection,
+       see dfun3
+ ~ http://us.metamath.org/mpeuni/dfun3.html
+ .  (Contributed by NM, 23-Aug-1993.) $)
+    df-un $a |- ( A u. B ) = { x | ( x e. A \/ x e. B ) } $.
+  $}
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  The empty set
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( Declare the symbol for the empty set or null set. $)
+  $c (/) $.
+
+  $( Extend class notation to include the empty set. $)
+  c0 $a class (/) $.
+
+  $( Define the empty set.  More precisely, we should write "empty class".  It
+     will be posited in ax-nul
+ ~ http://us.metamath.org/mpeuni/ax-nul.html
+ that an empty set exists.  Then, by uniqueness
+     among classes ( eq0
+ ~ http://us.metamath.org/mpeuni/eq0.html
+ , as opposed to the weaker uniqueness among sets,
+     nulmo
+ ~ http://us.metamath.org/mpeuni/nulmo.html
+ ), it will follow that ` (/) ` is indeed a set ( 0ex
+ ~ http://us.metamath.org/mpeuni/0ex.html
+ ).  Special
+     case of Exercise 4.10(o) of [Mendelson] p. 231.  For a more traditional
+     definition, but requiring a dummy variable, see dfnul2
+ ~ http://us.metamath.org/mpeuni/dfnul2.html
+ .  (Contributed
+     by NM, 17-Jun-1993.)  Clarify that at this point, it is not established
+     that it is a set.  (Revised by BJ, 22-Sep-2022.) $)
+  df-nul $a |- (/) = ( _V \ _V ) $.
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  The conditional operator for classes
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
+  This subsection introduces the conditional operator for classes, denoted
+  by ` if ( ph , A , B ) ` (see ~ df-if ).  It is the analogue for classes
+   of the conditional operator for propositions, denoted by
+  ` if- ( ph , ps , ch ) ` (see df-ifp
+ ~ http://us.metamath.org/mpeuni/df-ifp.html
+ ).
+
+$)
+
+  $( Symbol for the conditional operator for classes. $)
+  $c if $.
+
+  $( Extend class notation to include the conditional operator for classes. $)
+  cif $a class if ( ph , A , B ) $.
+
+  ${
+    $d x ph $.  $d x A $.  $d x B $.
+    $( Definition of the conditional operator for classes.  The expression
+       ` if ( ph , A , B ) ` is read "if ` ph ` then ` A ` else ` B ` ".  See
+       iftrue
+ ~ http://us.metamath.org/mpeuni/iftrue.html
+ and iffalse
+ ~ http://us.metamath.org/mpeuni/iffalse.html
+ for its values.  In the mathematical literature,
+       this operator is rarely defined formally but is implicit in informal
+       definitions such as "let f(x)=0 if x=0 and 1/x otherwise".
+
+       An important use for us is in conjunction with the weak deduction
+       theorem, which is described in the next section, beginning at dedth
+ ~ http://us.metamath.org/mpeuni/dedth.html
+ .
+       (Contributed by NM, 15-May-1999.) $)
+    df-if $a |- if ( ph , A , B ) =
+                 { x | ( ( x e. A /\ ph ) \/ ( x e. B /\ -. ph ) ) } $.
+  $}
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Singletons, unordered pairs, unordered triples
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+
+  $( Extend class notation to include singleton. $)
+  csn $a class { A } $.
+
+  ${
+    $d x A $.
+    $( Define the singleton of a class.  Definition 7.1 of [Quine] p. 48.  For
+       convenience, it is well-defined for proper classes, i.e., those that are
+       not elements of ` _V ` , see snprc
+ ~ http://us.metamath.org/mpeuni/snprc.html
+ .  For an alternate definition see
+       dfsn2
+ ~ http://us.metamath.org/mpeuni/dfsn2.html
+ .  (Contributed by NM, 21-Jun-1993.) $)
+    df-sn $a |- { A } = { x | x = A } $.
+  $}
+
+  $( Extend class notation to include unordered pair. $)
+  cpr $a class { A , B } $.
+
+  $( Define unordered pair of classes.  Definition 7.1 of [Quine] p. 48.  For
+     example, ` A e. { 1 , -u 1 } -> ( A ^ 2 ) = 1 ` ( ~ ex-pr ).  They are
+     unordered, so ` { A , B } = { B , A } ` as proven by prcom
+ ~ http://us.metamath.org/mpeuni/prcom.html
+ .  For a more
+     traditional definition, but requiring a dummy variable, see dfpr2
+ ~ http://us.metamath.org/mpeuni/dfpr2.html
+ .
+     ` { A , A } ` is also an unordered pair, but also a singleton because of
+     ` { A } = { A , A } ` (see dfsn2
+ ~ http://us.metamath.org/mpeuni/dfsn2.html
+ ).  Therefore, ` { A , B } ` is called
+     a _proper_ (unordered) pair iff ` A =/= B ` and ` A ` and ` B ` are sets.
+
+     Note: ordered pairs are a completely different object defined below in
+     ~ df-op .  When the term "pair" is used without qualifier, it generally
+     means "unordered pair", and the context makes it clear which version is
+     meant.  (Contributed by NM, 21-Jun-1993.) $)
+  df-pr $a |- { A , B } = ( { A } u. { B } ) $.
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Ordered pairs and triples
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( Declare new symbols needed. $)
+  $c <. $.  $( Bracket (the period distinguishes it from 'less than') $)
+  $c >. $.
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Ordered pairs
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  $( Extend class notation to include ordered pair. $)
+  cop $a class <. A , B >. $.
+
+  ${
+    $d x A $.  $d x B $.
+    $( Definition of an ordered pair, equivalent to Kuratowski's definition
+       ` { { A } , { A , B } } ` when the arguments are sets.  Since the
+       behavior of Kuratowski definition is not very useful for proper classes,
+       we define it to be empty in this case (see opprc1
+ ~ http://us.metamath.org/mpeuni/opprc1.html
+ , opprc2
+ ~ http://us.metamath.org/mpeuni/opprc2.html
+ , and
+       0nelop
+ ~ http://us.metamath.org/mpeuni/0nelop.html
+ ).  For Kuratowski's actual definition when the arguments are
+       sets, see dfop
+ ~ http://us.metamath.org/mpeuni/dfop.html
+ .  For the justifying theorem (for sets) see opth
+ ~ http://us.metamath.org/mpeuni/opth.html
+ .
+       See dfopif
+ ~ http://us.metamath.org/mpeuni/dfopif.html
+ for an equivalent formulation using the ` if ` operation.
+
+       Definition 9.1 of [Quine] p. 58 defines an ordered pair unconditionally
+       as ` <. A , B >. = { { A } , { A , B } } ` , which has different
+       behavior from our ~ df-op when the arguments are proper classes.
+       Ordinarily this difference is not important, since neither definition is
+       meaningful in that case.  Our ~ df-op was chosen because it often makes
+       proofs shorter by eliminating unnecessary sethood hypotheses.
+
+       There are other ways to define ordered pairs.  The basic requirement is
+       that two ordered pairs are equal iff their respective members are equal.
+       In 1914 Norbert Wiener gave the first successful definition
+       ` <. A , B >. `_2 ` = { { { A } , (/) } , { { B } } } ` , justified by
+       opthwiener
+ ~ http://us.metamath.org/mpeuni/opthwiener.html
+ .  This was simplified by Kazimierz Kuratowski in 1921 to
+       our present definition.  An even simpler definition ` <. A , B >. `_3
+       ` = { A , { A , B } } ` is justified by opthreg
+ ~ http://us.metamath.org/mpeuni/opthreg.html
+ , but it requires the
+       Axiom of Regularity for its justification and is not commonly used.  A
+       definition that also works for proper classes is ` <. A , B >. `_4
+       ` = ( ( A X. { (/) } ) u. ( B X. { { (/) } } ) ) ` , justified by
+       opthprc
+ ~ http://us.metamath.org/mpeuni/opthprc.html
+ .  Nearly at the same time as Norbert Wiener, Felix Hausdorff
+       proposed the following definition in "Grundz&uuml;ge der Mengenlehre"
+       ("Basics of Set Theory"), p. 32, in 1914: ` <. A , B >. `_5
+       ` = { { A , O } , { B , T } } ` .  Hausdorff used ` 1 ` and ` 2 `
+       instead of ` O ` and ` T ` , but actually any two different fixed sets
+       will do (e.g., ` O = (/) ` and ` T = { (/) } ` , see 0nep0
+ ~ http://us.metamath.org/mpeuni/0nep0.html
+ ).
+       Furthermore, Hausdorff demanded that ` O ` and ` T ` are both different
+       from ` A ` as well as ` B ` , which is actually not necessary (at least
+       not in full extent), see opthhausdorff0
+ ~ http://us.metamath.org/mpeuni/opthhausdorff0.html
+ and opthhausdorff
+ ~ http://us.metamath.org/mpeuni/opthhausdorff.html
+ .  If we
+       restrict our sets to nonnegative integers, an ordered pair definition
+       that involves only elementary arithmetic is provided by nn0opthi
+ ~ http://us.metamath.org/mpeuni/nn0opthi.html
+ .  An
+       ordered pair of real numbers can also be represented by a complex number
+       as shown by cru
+ ~ http://us.metamath.org/mpeuni/cru.html
+ .  Kuratowski's ordered pair definition is standard
+       for ZFC set theory, but it is very inconvenient to use in New
+       Foundations theory because it is not type-level; a common alternate
+       definition in New Foundations is the definition from [Rosser] p. 281.
+
+       Since there are other ways to define ordered pairs, we discourage direct
+       use of this definition so that most theorems won't depend on this
+       particular construction; theorems will instead rely on dfopif
+ ~ http://us.metamath.org/mpeuni/dfopif.html
+ .
+       (Contributed by NM, 28-May-1995.)  (Revised by Mario Carneiro,
+       26-Apr-2015.)  (Avoid depending on this detail.) $)
+    df-op $a |- <. A , B >. =
+                { x | ( A e. _V /\ B e. _V /\ x e. { { A } , { A , B } } ) } $.
+  $}
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
   Binary relations
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 $)
@@ -1458,6 +2355,200 @@ $)
  ~ http://us.metamath.org/mpeuni/cneg.html
  .) $)
   wbr $a wff A R B $.
+
+  $( Define a general binary relation.  Note that the syntax is simply three
+     class symbols in a row.  Definition 6.18 of [TakeutiZaring] p. 29
+     generalized to arbitrary classes.  Class ` R ` often denotes a relation
+     such as " ` < ` " that compares two classes ` A ` and ` B ` , which might
+     be numbers such as ` 1 ` and ` 2 ` (see df-ltxr
+ ~ http://us.metamath.org/mpeuni/df-ltxr.html
+ for the specific
+     definition of ` < ` ).  As a wff, relations are true or false.  For
+     example, ` ( R = { <. 2 , 6 >. , <. 3 , 9 >. } -> 3 R 9 ) ` ( ~ ex-br ).
+     Often class ` R ` meets the ` Rel ` criteria to be defined in df-rel
+ ~ http://us.metamath.org/mpeuni/df-rel.html
+ ,
+     and in particular ` R ` may be a function (see df-fun
+ ~ http://us.metamath.org/mpeuni/df-fun.html
+ ).  This
+     definition of relations is well-defined, although not very meaningful,
+     when classes ` A ` and/or ` B ` are proper classes (i.e., are not sets).
+     On the other hand, we often find uses for this definition when ` R ` is a
+     proper class (see for example iprc
+ ~ http://us.metamath.org/mpeuni/iprc.html
+ ).  (Contributed by NM,
+     31-Dec-1993.) $)
+  df-br $a |- ( A R B <-> <. A , B >. e. R ) $.
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Ordered-pair class abstractions (class builders)
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( Extend class notation to include ordered-pair class abstraction (class
+     builder). $)
+  copab $a class { <. x , y >. | ph } $.
+
+  ${
+    $d x z $.  $d y z $.  $d z ph $.
+    $( Define the class abstraction of a collection of ordered pairs.
+       Definition 3.3 of [Monk1] p. 34.  Usually ` x ` and ` y ` are distinct,
+       although the definition does not require it (see dfid2
+ ~ http://us.metamath.org/mpeuni/dfid2.html
+ for a case
+       where they are not distinct).  The brace notation is called "class
+       abstraction" by Quine; it is also called "class builder" in the
+       literature.  An alternate definition using no existential quantifiers is
+       shown by dfopab2
+ ~ http://us.metamath.org/mpeuni/dfopab2.html
+ .  An example is given by ~ ex-opab .  (Contributed
+       by NM, 4-Jul-1994.) $)
+    df-opab $a |- { <. x , y >. | ph } =
+                                 { z | E. x E. y ( z = <. x , y >. /\ ph ) } $.
+  $}
+
+
+
+
+$(
+#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
+  ZF Set Theory - add the Axiom of Replacement
+#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
+$)
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Derive the Axiom of Separation
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+
+  ${
+    $d x y z $.  $d y z ph $.
+
+
+    $( Axiom scheme of separation.  This is an axiom scheme of Zermelo and
+       Zermelo-Fraenkel set theories.
+
+       It was derived as axsep
+ ~ http://us.metamath.org/mpeuni/axsep.html
+ above and is therefore redundant in ZF set
+       theory, which contains ax-rep
+ ~ http://us.metamath.org/mpeuni/ax-rep.html
+ as an axiom (contrary to Zermelo set
+       theory).  We state it as a separate axiom here so that some of its uses
+       can be identified more easily.  Some textbooks present the axiom scheme
+       of separation as a separate axiom scheme in order to show that much of
+       set theory can be derived without the stronger axiom scheme of
+       replacement (which is not part of Zermelo set theory).
+
+       The axiom scheme of separation is a weak form of Frege's axiom scheme of
+       (unrestricted) comprehension, in that it conditions it with the
+       condition ` x e. z ` , so that it asserts the existence of a collection
+       only if it is smaller than some other collection ` z ` that already
+       exists.  This prevents Russell's paradox ru
+ ~ http://us.metamath.org/mpeuni/ru.html
+ .  In some texts, this
+       scheme is called "Aussonderung" (German for "separation") or "Subset
+       Axiom".
+
+       The variable ` x ` can occur in the formula ` ph ` , which in textbooks
+       is often written ` ph ( x ) ` .  To specify this in the Metamath
+       language, we _omit_ the distinct variable condition ($d) that ` x ` not
+       occur in ` ph ` .
+
+       For a version using a class variable, see sepg
+ ~ http://us.metamath.org/mpeuni/sepg.html
+ , which requires the
+       axiom of extensionality as well as the axiom scheme of separation for
+       its derivation.
+
+       If we omit the requirement that ` y ` not occur in ` ph ` , we can
+       derive a contradiction, as notsep
+ ~ http://us.metamath.org/mpeuni/notsep.html
+ shows (showing the necessity of that
+       condition in sepgi
+ ~ http://us.metamath.org/mpeuni/sepgi.html
+ , hence in sepg
+ ~ http://us.metamath.org/mpeuni/sepg.html
+ and ~ ax-sep ).
+
+       Scheme Sep of [BellMachover] p. 463.  (Contributed by NM,
+       11-Sep-2006.) $)
+    ax-sep $a |- E. y A. x ( x e. y <-> ( x e. z /\ ph ) ) $.
+  $}
+
+
+
+
+$(
+#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
+  ZF Set Theory - add the Axiom of Power Sets
+#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
+$)
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Derive the Axiom of Pairing
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+
+  ${
+    $d x z w $.  $d y z w $.
+    $( The Axiom of Pairing of ZF set theory.  It was derived as Theorem axpr
+ ~ http://us.metamath.org/mpeuni/axpr.html
+       above and is therefore redundant, but we state it as a separate axiom
+       here so that its uses can be identified more easily.  (Contributed by
+       NM, 14-Nov-2006.) $)
+    ax-pr $a |- E. z A. w ( ( w = x \/ w = y ) -> w e. z ) $.
+
+  $}
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Relations
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+  $( Left quote (image symbol) $)
+  $c o. $.
+
+
+  $( Extend the definition of a class to include the composition of two
+     classes.  (Read:  The composition of ` A ` and ` B ` .) $)
+  ccom $a class ( A o. B ) $.
+
+
+  ${
+    $d x y z A $.  $d x y z B $.
+
+
+    $( Define the composition of two classes.  Definition 6.6(3) of
+       [TakeutiZaring] p. 24.  For example, ` ( ( exp o. cos ) `` 0 ) = _e `
+       ( ~ ex-co ) because ` ( cos `` 0 ) = 1 ` (see cos0
+ ~ http://us.metamath.org/mpeuni/cos0.html
+ ) and
+       ` ( exp `` 1 ) = _e ` (see df-e
+ ~ http://us.metamath.org/mpeuni/df-e.html
+ ).  Note that Definition 7 of [Suppes]
+       p. 63 reverses ` A ` and ` B ` , uses ` /. ` instead of ` o. ` , and
+       calls the operation "relative product".  (Contributed by NM,
+       4-Jul-1994.) $)
+    df-co $a |- ( A o. B ) = { <. x , y >. | E. z ( x B z /\ z A y ) } $.
+
+  $}
+
 
 
 
@@ -1530,31 +2621,31 @@ whoare $a wff Hoare ( A , R , B ) $.
 df-hoare $a |- ( Hoare ( A , R , B ) <-> A. s A. t ( ( s e. A /\ s R t ) -> t e. B ) ) $.
 
   $( Unused constants to satisfy the htmldef's in the $ t comment. $)
-  $c & => \/ if- -/\ \/_ -\/ T. F. hadd cadd F/ [ / ] E* E! { | } F/_ =/= e/ _V
-    CondEq [. ]. [_ ]_ C. \ i^i u. /_\ (/) if ~P <. >. U. |^| U_ |^|_ Disj_ |->
-    Tr _I _E Po Or Fr Se We X. `' dom ran |` " o. Rel Pred Ord On Lim suc iota
-    : Fun Fn --> -1-1-> -onto-> -1-1-onto-> ` Isom iota_ oF oR [C.] _om 1st 2nd
-    supp tpos curry uncurry Undef frecs wrecs Smo recs rec seqom 1o 2o 3o 4o +o
-    .o ^o +no Er /. ^m ^pm X_ ~~ ~<_ ~< Fin finSupp fi sup inf OrdIso har ~<_*
-    CNF t++ TC R1 rank HF Scott setrecs |_| inl inr card aleph cf AC_ CHOICE
-    Fin1a Fin2 Fin3 Fin4 Fin5 Fin6 Fin7 GCH InaccW Inacc WUni wUniCl Tarski
-    Univ tarskiMap N. +N .N <N +pQ .pQ <pQ ~Q Q. 1Q /Q +Q .Q *Q <Q P. 1P +P.
-    .P. <P ~R R. 0R 1R -1R +R .R <R <RR CC RR 0 1 _i + x. <_ +oo -oo RR* < - -u
-    _Ind NN 2 3 4 5 6 7 8 9 NN0 NN0* ZZ ; ZZ>= QQ RR+ -e +e *e (,) (,] [,) [,]
-    ... ..^ |_ |^ mod == seq ^ ! _C # Word lastS ++ <" "> substr prefix splice
-    reverse repeatS cyclShift t+ t* ^r t*rec shift sgn Re Im * sqrt abs +-
-    limsup ~~> ~~>r O(1) <_O(1) sum_ prod_ FallFac RiseFac BernPoly exp _e sin
-    cos tan _pi _tau || bits sadd smul gcd lcm _lcm Prime numer denom odZ phi
-    pCnt Z[i] AP MonoAP PolyAP Ramsey #p Struct sSet Slot ndx Base |`s +g .r *r
-    Scalar .s .i TopSet le oc dist UnifSet Hom comp EuclF |`t TopOpen topGen
-    Xt_ 0g gsum Xs_ ^s ordTop RR*s "s /s qTop Xs. Moore mrCls mrInd ACS Cat Id
-    Homf comf oppCat Mono Epi Sect Inv Iso ~=c C_cat |`cat Subcat Func idFunc
-    o.func |`f Full Faith Nat FuncCat InitO TermO ZeroO domA codA Arrow HomA
-    IdA compA SetCat CatCat ExtStrCat Xc. 1stF 2ndF pairF evalF curryF uncurryF
-    DiagFunc HomF Yon ODual Proset Dirset Poset lt lub glb join meet Toset 1.
-    0. Lat CLat DLat toInc PosetRel TosetRel DirRel tail Chain +f Mgm $.
+  $c & => if- -/\ \/_ -\/ hadd cadd F/ E* E! F/_ =/= e/ CondEq [. ]. [_ ]_ C.
+    /_\ ~P U. |^| U_ |^|_ Disj_ |-> Tr _I _E Po Or Fr Se We X. `' dom ran |` "
+    Rel Pred Ord On Lim suc iota : Fun Fn --> -1-1-> -onto-> -1-1-onto-> ` Isom
+    iota_ oF oR [C.] _om 1st 2nd supp tpos curry uncurry Undef frecs wrecs Smo
+    recs rec seqom 1o 2o 3o 4o +o .o ^o +no Er /. ^m ^pm X_ ~~ ~<_ ~< Fin
+    finSupp fi sup inf OrdIso har ~<_* CNF t++ TC R1 rank HF Scott setrecs |_|
+    inl inr card aleph cf AC_ CHOICE Fin1a Fin2 Fin3 Fin4 Fin5 Fin6 Fin7 GCH
+    InaccW Inacc WUni wUniCl Tarski Univ tarskiMap N. +N .N <N +pQ .pQ <pQ ~Q
+    Q. 1Q /Q +Q .Q *Q <Q P. 1P +P. .P. <P ~R R. 0R 1R -1R +R .R <R <RR CC RR 0
+    1 _i + x. <_ +oo -oo RR* < - -u _Ind NN 2 3 4 5 6 7 8 9 NN0 NN0* ZZ ; ZZ>=
+    QQ RR+ -e +e *e (,) (,] [,) [,] ... ..^ |_ |^ mod == seq ^ ! _C # Word
+    lastS ++ <" "> substr prefix splice reverse repeatS cyclShift t+ t* ^r
+    t*rec shift sgn Re Im * sqrt abs +- limsup ~~> ~~>r O(1) <_O(1) sum_ prod_
+    FallFac RiseFac BernPoly exp _e sin cos tan _pi _tau || bits sadd smul gcd
+    lcm _lcm Prime numer denom odZ phi pCnt Z[i] AP MonoAP PolyAP Ramsey #p
+    Struct sSet Slot ndx Base |`s +g .r *r Scalar .s .i TopSet le oc dist
+    UnifSet Hom comp EuclF |`t TopOpen topGen Xt_ 0g gsum Xs_ ^s ordTop RR*s "s
+    /s qTop Xs. Moore mrCls mrInd ACS Cat Id Homf comf oppCat Mono Epi Sect Inv
+    Iso ~=c C_cat |`cat Subcat Func idFunc o.func |`f Full Faith Nat FuncCat
+    InitO TermO ZeroO domA codA Arrow HomA IdA compA SetCat CatCat ExtStrCat
+    Xc. 1stF 2ndF pairF evalF curryF uncurryF DiagFunc HomF Yon ODual Proset
+    Dirset Poset lt lub glb join meet Toset 1. 0. Lat CLat DLat toInc PosetRel
+    TosetRel DirRel tail Chain +f Mgm $.
 
   $( Unused variables to satisfy the htmldef's in the $ t comment. $)
-  $v th ta et ze si rh mu la ka w ./\ .\/ .<_ .< .+ .- .X. ./ .^ .0. .1. .|| .~
+  $v th ta et ze si rh mu la ka ./\ .\/ .<_ .< .+ .- .X. ./ .^ .0. .1. .|| .~
     ._|_ .+^ .+b .(+) .* .x. .xb ., .(x) .o. .0b C D P Q S T U e f g h i j k m
     n o E F G H I J K L M N V W X Y Z O r q p a b c d l $.

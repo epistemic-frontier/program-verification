@@ -110,13 +110,21 @@ A ⊆ B    C ⊆ D    Hoare ( B , R , C )
         Hoare ( A , R , D )
 ```
 
-这是从 set.mm 的固定前缀抽取的完整片段（29 个 `$a`、208 个 `$p`），
+也机器检查了顺序规则（其中 `( S o. R )` 是先执行 `R` 再执行 `S` 的关系复合）：
+
+```text
+Hoare ( A , R , B )    Hoare ( B , S , D )
+──────────────────────────────────────────
+        Hoare ( A , ( S o. R ) , D )
+```
+
+这是从 set.mm 的固定前缀抽取的完整片段（71 个 `$a`、673 个 `$p`），
 由 [harness/hoare_check.py](../harness/hoare_check.py) 用 mmverify 重放并用
-两个 declaration-only policy 审计。它证明了 Hoare 定义的抽象关系层，还
+两个 declaration-only policy 审计。它证明了 Hoare 定义的抽象关系层和两条规则，还
 没有接到 `imp-int-v0` 的 `State` 和 `Run`，也没有得到关于 Python 源码的定理。
 
 ## 现在不宣称
 
 - Python 参考模型已经实现，但没有在 Metamath 里定义 `imp-int-v0` 的语义，没有证明 `vc_sound`，也没有完成 PV-003；
-- 已重放的只有抽象关系层的 `hoare-conseq`；`contracts.py` 本身不解析规格，前端解析也不产生经过检查的程序正确性结论；
+- 已重放的是抽象关系层的 `hoare-conseq`、`hoare-seq` 及辅助 `hseq`；`contracts.py` 本身不解析规格，前端解析也不产生经过检查的程序正确性结论；
 - 本草案中没有机器证明的部分仍只是方向。

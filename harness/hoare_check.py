@@ -1,4 +1,4 @@
-"""Replay the first relation-level Hoare rule: consequence.
+"""Replay the first relation-level Hoare rules: consequence and sequence.
 
 The extracted ``proofs/hoare.mm`` contains the set.mm dependencies needed for
 the definition of ``Hoare`` and the theorem ``hoare-conseq``.  The two policy
@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 THEORY = "proofs/hoare.mm"
 AXIOMS = "harness/policy/hoare.axioms.policy"
 EXPORTS = "harness/policy/hoare.exports.policy"
-TARGETS = ("hoare-conseq",)
+TARGETS = ("hoare-conseq", "hoare-seq")
 INPUTS = (THEORY, AXIOMS, EXPORTS, "harness/hoare_check.py")
 
 
@@ -65,7 +65,7 @@ def check(root: Path = ROOT) -> None:
         files[AXIOMS].decode(),
         expected_exports=files[EXPORTS].decode(),
     )
-    if counts.axioms != 29 or counts.exports != 1:
+    if counts.axioms != 71 or counts.exports != 2:
         raise ValueError("unexpected number of axiom or export frames")
     targets = replay(data)
     evidence = {
@@ -75,13 +75,13 @@ def check(root: Path = ROOT) -> None:
         "python": platform.python_version(),
         "proof_scaffold": version("proof-scaffold"),
         "formal_replay": {"verifier": "mmverify", "targets": targets},
-        "scope": "relation-level consequence over set.mm; not imp-int-v0 semantics",
+        "scope": "relation-level Hoare rules over set.mm; not imp-int-v0 semantics",
     }
     artifact.write_bytes(data)
     record.write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"mmverify passed for {', '.join(targets)} and dependencies")
     print(f"build/hoare.mm  SHA-256 {digest(data)}")
-    print("Relation-level consequence only; imp-int-v0 semantics remain open.")
+    print("Relation-level Hoare rules only; imp-int-v0 semantics remain open.")
 
 
 if __name__ == "__main__":

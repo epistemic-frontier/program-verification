@@ -31,7 +31,9 @@ class HoareTheory(unittest.TestCase):
             check(root)
             evidence = json.loads((root / "build/hoare-evidence.json").read_text())
             self.assertEqual(evidence["artifact_sha256"], digest(self.db))
-            self.assertEqual(set(evidence["formal_replay"]["targets"]), {"hoare-conseq"})
+            self.assertEqual(
+                set(evidence["formal_replay"]["targets"]), {"hoare-conseq", "hoare-seq"}
+            )
             self.assertIn("not imp-int-v0", evidence["scope"])
 
     def test_replay_detects_a_damaged_proof(self) -> None:
