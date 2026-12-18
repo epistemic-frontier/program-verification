@@ -40,4 +40,6 @@ A successful run writes `build/examples.mm` and `build/evidence.json`. Keep the 
 
 The current design note for the next step, a Hoare layer over a small core language, is [docs/hoare-layer.md](docs/hoare-layer.md).
 
+The first small examples adapted from Morgan's *Programming from Specifications* are in [examples/pfs](examples/pfs/README.md).
+
 [Proof sources and attribution](proofs/README.md) explain the fixed set.mm dependencies. [AGENTS.md](AGENTS.md) is the starting point for contributors working with agents.

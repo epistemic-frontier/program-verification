@@ -45,3 +45,12 @@ $$
 - 失败见证：给 `while` 加终止性却没有变体，或把总正确性当成部分正确性；忽略“正常结束”把 `return` 之后的语句也算作执行。两者都在 v0 的适用边界中排除。
 - 完成条件：定义和规则在固定理论下有机器重放的证明；至少有一个 `imp-bool-v0` 程序得到结论为 `Hoare(P, C, Q)` 的定理，并有错程序、错规则和旧证明的负对照。
 - PV-003 的翻译正确性仍是独立的开放义务；没有它，定理只关于 `imp-bool-v0`，还不是关于 Python 源码的结论。
+
+## PV-005　Programming from Specifications 的入门例题
+
+**当前状态**　Python 例题与有限对照已加入；证明尚未重放。
+
+- 来源：Morgan, *Programming from Specifications*（第二版），第 4.1 节、练习 4.1、练习 5.3、第 7 章。文件与对照见 [examples/pfs](../examples/pfs/README.md)。
+- 覆盖：两个分支（`max2`、`absolute`）、一个简单循环（`factorial`）、一个带不变量和变体的整数平方根（`isqrt`）。它们使用 `@requires`、`@ensures`、`invariant`、`variant` 的元数据表面。
+- 当前证据：`tests/test_pfs_examples.py` 在有限输入上与 Python 语义/数学定义对照；规格字符串未解析，未产生形式义务，也未由 Metamath 检查。
+- 下一步：将 `max2`/`absolute` 作为最简单的分支目标，待 `imp-int` 语义与 Hoare 层可用后给出 `Hoare(P, C, Q)` 定理；先不做数组和堆。

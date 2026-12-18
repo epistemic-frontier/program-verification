@@ -40,4 +40,6 @@ uv run --locked python -m unittest discover -s tests -v
 
 下一步 Hoare 层的设计草案见 [docs/hoare-layer.md](docs/hoare-layer.md)。
 
+第一批取自 Morgan《Programming from Specifications》的入门例题见 [examples/pfs](examples/pfs/README.md)。
+
 下一步见[研究任务](harness/tasks.md)。[证明来源](proofs/README.md)列出固定的 set.mm 片段及其提取方式。
