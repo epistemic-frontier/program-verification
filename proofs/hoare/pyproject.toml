@@ -1,0 +1,14 @@
+[project]
+name = "metamath-hoare"
+version = "0.1.0.dev0"
+description = "A first-order Hoare layer on top of metamath-logic"
+requires-python = ">=3.11"
+dependencies = [
+    "proof-scaffold==0.1.0",
+    "metamath-prelude==0.0.8",
+    "metamath-logic @ git+https://github.com/epistemic-frontier/metamath-logic.git@48ccda16249f124c78a096028dac5fc6269d6137",
+]
+
+[tool.skfd]
+entry = "hoare.mm"
+build-dependencies = ["metamath-logic", "metamath-prelude"]

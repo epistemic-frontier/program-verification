@@ -27,26 +27,30 @@ Inspect the full diagnostics. The tested C verifier can print a completion messa
 
 ## Hoare relation layer · 2026-12-18
 
-[hoare.mm](hoare.mm) is a self-contained extraction from the same pinned set.mm
-commit (prefix through the magma section, file-split marker comments removed).
-It adds the syntax `Hoare`, the definition `df-hoare` and the theorem
-`hoare-conseq`, then additionally the sequence rule `hoare-seq` with the helper
-`hseq`. It keeps the 71 `$a` and 673 `$p` closure needed for them.
-It does not depend on the smaller `set-logic.mm` slice; it uses the set-theoretic
-part of set.mm. The two declaration-only manifests are
-[hoare.axioms.policy](../harness/policy/hoare.axioms.policy) and
-[hoare.exports.policy](../harness/policy/hoare.exports.policy).
+[hoare/](hoare/README.md) is a ProofScaffold native unit that depends on
+`metamath-logic` and `metamath-prelude`; it no longer contains a copy of set.mm
+logic. It adds only the `Hoare` syntax, `df-hoare`, `hoare-conseq`,
+`hoare-seq` and the helper `hseq`:
 
 ```text
-Hoare ( P , R , Q ) ≡ ∀s ∀t. ( s ∈ P ∧ s R t ) → t ∈ Q
-A ⊆ B   C ⊆ D   Hoare ( B , R , C )  ⊢  Hoare ( A , R , D )
-Hoare ( A , R , B )   Hoare ( B , S , D )  ⊢  Hoare ( A , ( S o. R ) , D )
+Hoare ( s , t , ph , ps , ch ) ≡ ∀s ∀t. ( ( ph /\ ps ) → ch )
+∀s(ph → ps), ∀t(th → ta), Hoare(s,t,ps,ch,th)  ⊢  Hoare(s,t,ph,ch,ta)
+Hoare(s,w,ph,ps,ch), Hoare(w,t,ch,th,ta)  ⊢  Hoare(s,t,ph, E. w (ps /\ th), ta)
 ```
 
-The extraction and the proofs were checked with mmverify
-(`uv run --locked python -m harness.hoare_check`) and with metamath-exe
-`verify proof *`. These are only relation-level Hoare rules; nothing here yet
-ties it to the `imp-int-v0` state or execution relation in
+This is a pure first-order Hoare layer: state variables are ordinary setvars
+and predicates are wff variables, so composition is an existential wff rather
+than set-theoretic relation composition. Verify it from the repository root:
+
+```sh
+uv run --locked skfd verify proofs/hoare/hoare.mm \
+  --require metamath-logic --require metamath-prelude --level 1
+```
+
+The dependency is pinned to the `metamath-logic` v0.0.8 export fix
+(`48ccda16249f124c78a096028dac5fc6269d6137`), which exposes predicate theorem
+labels such as `sp` and `exlimdv` to downstream builders. These rules are still
+not tied to the `imp-int-v0` state or execution relation in
 `program_verification/imp.py`.
 
 ## Initial replay · 2026-12-13

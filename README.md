@@ -42,6 +42,6 @@ The current design note for the next step, a Hoare layer over a small core langu
 
 The first small examples adapted from Morgan's *Programming from Specifications* are in [examples/pfs](examples/pfs/README.md).
 
-The first machine-checked Hoare results (a relation-level consequence rule and a sequence rule) are in [proofs/hoare.mm](proofs/hoare.mm); replay them with `uv run --locked python -m harness.hoare_check`.
+The first machine-checked Hoare rules are a ProofScaffold unit in [proofs/hoare](proofs/hoare/README.md) that depends on `metamath-logic`; verify it with `uv run --locked skfd verify proofs/hoare/hoare.mm --require metamath-logic --require metamath-prelude --level 1`.
 
 [Proof sources and attribution](proofs/README.md) explain the fixed set.mm dependencies. [AGENTS.md](AGENTS.md) is the starting point for contributors working with agents.

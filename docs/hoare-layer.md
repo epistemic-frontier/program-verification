@@ -59,13 +59,16 @@ Hoare 层不应只有规则。还需要一个只对带标注程序定义的 VC �
 
 这可以写成 `vc_sound`（或 `wp_sound`）定理；也可以让生成器直接输出使用上述规则的证明，即 proof-producing，最后结论仍是 `Hoare(P, C, Q)`。无论哪种，Python 中的生成器都留在 TCB 外。
 
-## 语义基础的选择（待决）
+## 语义基础（2026-12-18 更新）
 
-当前的 `proofs/set-logic.mm` 只含命题/一阶谓词逻辑（21 条框架），没有相等、集合、函数或自然数。要给“状态”“状态函数”“关系”一个可用的对象语言，需要更大的基础。建议以 set.mm 中已经固定的集合论片段为基础：状态是变量集合上的函数，所需定义从集合论构造，不发明新公理。
+起初设计过一个从 set.mm 抽取集合论闭包的版本，把前置/后置条件写成状态集合。
+现在改为更小的第一层：`metamath-logic` 提供一阶谓词逻辑；状态是显式 setvar，
+前置、关系、后置条件是 wff 变量。顺序规则的关系复合直接写成存在量词
+`E. w (ps /\ th)`，因此目前不需要集合论公理，也不再提交抽取出的 `.mm` 闭包。
 
-如果只是先继续证明 `hseq` 一类的抽象关系规则，当前的 `set-logic.mm` 还可以用；但 `Hoare` 的定义不能只靠改名。扩充理论输入会改变 theory digest 与 axiom policy，必须作为一次单独评审的改动，记录来源及对现有结论的影响。
-
-在写 Hoare 定理之前先固定四件事，否则只是在换名字：状态怎么表示、`Run` 怎么表示及 `while` 的良定义、`Hoare` 的定义、每条规则相对 `Run` 的陈述。
+这一层足够表达 `hoare-conseq`、`hoare-seq` 这类与具体状态无关的规则。要把
+`imp-int-v0` 的整数状态、赋值、`while` 以及 `Run` 接进来，仍需另外定义状态和
+求值语义；那时再决定是否引入集合论或其他基础。不能只靠改名字。
 
 ## Python 侧：规格只是声明，不是运行时装饰
 
@@ -94,34 +97,26 @@ VC 生成；`program_verification/frontend.py` 从当前 PFS 例题的 Python �
 `tests/test_imp.py` 只在有限输入上求值 VC，并检测一个改坏的分支；这不是
 Metamath 证明，也没有证明 VC 生成器的 soundness。
 
-## 第一个机器检查的 Hoare 结果
+## 第一个机器检查的 Hoare 层
 
-[`proofs/hoare.mm`](../proofs/hoare.mm) 给出了关系层面的
+[`proofs/hoare`](../proofs/hoare/) 现在是依赖 `metamath-logic` 的 ProofScaffold
+原生单元 `metamath-hoare`，不再携带从 set.mm 抽取的逻辑闭包。它只新增：
 
-```text
-Hoare ( P , R , Q )  ≡  ∀s ∀t. ( s ∈ P ∧ s R t ) → t ∈ Q
-```
+- 带状态变量的 `Hoare ( s , t , ph , ps , ch ) ≡ ∀s ∀t ( ( ph /\ ps ) → ch )`；
+- 辅助引理 `hseq`；
+- `hoare-conseq`：由 `∀s(ph → ps)`、`∀t(th → ta)`、`Hoare(s,t,ps,ch,th)`
+  推出 `Hoare(s,t,ph,ch,ta)`；
+- `hoare-seq`：由 `Hoare(s,w,ph,ps,ch)`、`Hoare(w,t,ch,th,ta)`
+  推出 `Hoare(s,t,ph,E. w (ps /\ th),ta)`。
 
-并机器检查了后果规则：
+这里状态是显式的 setvar，前置和后置条件是 wff 变量；顺序规则中的关系复合直接写成
+`E. w (ps /\ th)`。这是纯一阶逻辑的 Hoare 规则，不再使用集合成员关系或集合论的
+关系复合；公理与命题/谓词引理由 `metamath-logic` 依赖提供。验证命令见
+[proofs/hoare/README.md](../proofs/hoare/README.md)。
 
-```text
-A ⊆ B    C ⊆ D    Hoare ( B , R , C )
-──────────────────────────────────────
-        Hoare ( A , R , D )
-```
-
-也机器检查了顺序规则（其中 `( S o. R )` 是先执行 `R` 再执行 `S` 的关系复合）：
-
-```text
-Hoare ( A , R , B )    Hoare ( B , S , D )
-──────────────────────────────────────────
-        Hoare ( A , ( S o. R ) , D )
-```
-
-这是从 set.mm 的固定前缀抽取的完整片段（71 个 `$a`、673 个 `$p`），
-由 [harness/hoare_check.py](../harness/hoare_check.py) 用 mmverify 重放并用
-两个 declaration-only policy 审计。它证明了 Hoare 定义的抽象关系层和两条规则，还
-没有接到 `imp-int-v0` 的 `State` 和 `Run`，也没有得到关于 Python 源码的定理。
+`metamath-logic` 0.0.8 的发布版未导出谓词定理标签，因此 uv 依赖钉在 v0.0.8 的导出
+修复提交 `48ccda16249f124c78a096028dac5fc6269d6137`。它还没有接到 `imp-int-v0`
+的 `State` 和 `Run`，也没有得到关于 Python 源码的定理。
 
 ## 现在不宣称
 

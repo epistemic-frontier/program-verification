@@ -42,6 +42,6 @@ uv run --locked python -m unittest discover -s tests -v
 
 第一批取自 Morgan《Programming from Specifications》的入门例题见 [examples/pfs](examples/pfs/README.md)。
 
-第一批机器检查的 Hoare 结果（关系层的后果规则与顺序规则）在 [proofs/hoare.mm](proofs/hoare.mm)，可用 `uv run --locked python -m harness.hoare_check` 重放。
+第一批机器检查的 Hoare 规则是 [proofs/hoare](proofs/hoare/README.md) 里的 ProofScaffold 单元，依赖 `metamath-logic`；可用 `uv run --locked skfd verify proofs/hoare/hoare.mm --require metamath-logic --require metamath-prelude --level 1` 验证。
 
 下一步见[研究任务](harness/tasks.md)。[证明来源](proofs/README.md)列出固定的 set.mm 片段及其提取方式。
