@@ -94,8 +94,29 @@ VC 生成；`program_verification/frontend.py` 从当前 PFS 例题的 Python �
 `tests/test_imp.py` 只在有限输入上求值 VC，并检测一个改坏的分支；这不是
 Metamath 证明，也没有证明 VC 生成器的 soundness。
 
+## 第一个机器检查的 Hoare 结果
+
+[`proofs/hoare.mm`](../proofs/hoare.mm) 给出了关系层面的
+
+```text
+Hoare ( P , R , Q )  ≡  ∀s ∀t. ( s ∈ P ∧ s R t ) → t ∈ Q
+```
+
+并机器检查了后果规则：
+
+```text
+A ⊆ B    C ⊆ D    Hoare ( B , R , C )
+──────────────────────────────────────
+        Hoare ( A , R , D )
+```
+
+这是从 set.mm 的固定前缀抽取的完整片段（29 个 `$a`、208 个 `$p`），
+由 [harness/hoare_check.py](../harness/hoare_check.py) 用 mmverify 重放并用
+两个 declaration-only policy 审计。它证明了 Hoare 定义的抽象关系层，还
+没有接到 `imp-int-v0` 的 `State` 和 `Run`，也没有得到关于 Python 源码的定理。
+
 ## 现在不宣称
 
 - Python 参考模型已经实现，但没有在 Metamath 里定义 `imp-int-v0` 的语义，没有证明 `vc_sound`，也没有完成 PV-003；
-- `contracts.py` 没有解析规格、没有产生任何形式义务；
-- 本草案只给方向，不构成已经重放的 Metamath 结果。
+- 已重放的只有抽象关系层的 `hoare-conseq`；`contracts.py` 本身不解析规格，前端解析也不产生经过检查的程序正确性结论；
+- 本草案中没有机器证明的部分仍只是方向。

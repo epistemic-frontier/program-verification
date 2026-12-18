@@ -1,0 +1,1560 @@
+$( Extracted from:  This is the Metamath database set.mm. $)
+$( Created 18-Dec-2026 1:40 PM using "READ 'hoare_extract.mm'" then
+   "WRITE SOURCE 'hoare_policy_try.mm' /EXTRACT wn,wi,ax-mp,ax-1,ax-2,ax-3,wb,df-bi,wa,df-an,wal,cv,wceq,wex,df-ex,ax-gen,ax-4,ax-5,ax-6,ax-7,wcel,ax-8,ax-12,df-clel,wss,df-ss,wbr,whoare,df-hoare" $)
+
+
+$(
+###############################################################################
+  CLASSICAL FIRST-ORDER LOGIC WITH EQUALITY
+###############################################################################
+
+  Logic can be defined as the "study of the principles of correct reasoning"
+  (Merrilee H. Salmon's 1991 "Informal Reasoning and Informal Logic" in
+  _Informal Reasoning and Education_) or as "a formal system using symbolic
+  techniques and mathematical methods to establish truth-values" (the Oxford
+  English Dictionary).
+
+  This section formally defines the logic system we will use.  In particular,
+  it defines symbols for declaring truthful statements, along with rules for
+  deriving truthful statements from other truthful statements.  The system
+  defined here is classical first-order logic (often abbreviated as FOL) with
+  equality and no terms (the most common logic system used by mathematicians).
+
+  We begin with a few housekeeping items in pre-logic, and then introduce
+  propositional calculus (both its axioms and important theorems that can be
+  derived from them).  Propositional calculus deals with general truths about
+  well-formed formulas (wffs) regardless of how they are constructed.  This is
+  followed by proofs that other axiomatizations of classical propositional
+  calculus can be derived from the axioms we have chosen to use.
+
+  We then define predicate calculus, which adds additional symbols and rules
+  useful for discussing objects (beyond simply true or false).  In particular,
+  it introduces the symbols ` = ` ("equals"), ` e. ` ("is a member of"), and
+  ` A. ` ("for all").  The first two are called "predicates".  A predicate
+  specifies a true or false relationship between its two arguments.
+
+$)
+
+
+$(
+#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
+  Pre-logic
+#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
+
+  This section includes a few "housekeeping" mechanisms before we begin
+  defining the basics of logic.
+
+$)
+
+  $( Declare the primitive constant symbols for propositional calculus. $)
+  $c ( $.  $( Left parenthesis $)
+  $c ) $.  $( Right parenthesis $)
+  $c -> $.  $( Right arrow (read:  "implies") $)
+  $c -. $.  $( Right handle (read:  "not") $)
+  $c wff $.  $( Well-formed formula symbol (read:  "the following symbol
+                sequence is a wff") $)
+  $c |- $.
+
+  $( Introduce some variable names we will use to represent well-formed
+     formulas (wff's). $)
+  $v ph $.  $( Greek phi $)
+  $v ps $.  $( Greek psi $)
+  $v ch $.
+
+  $( Let variable ` ph ` be a wff. $)
+  wph $f wff ph $.
+  $( Let variable ` ps ` be a wff. $)
+  wps $f wff ps $.
+  $( Let variable ` ch ` be a wff. $)
+  wch $f wff ch $.
+
+
+
+
+$(
+#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
+  Propositional calculus
+#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
+
+  Propositional calculus deals with general truths about well-formed formulas
+  (wffs) regardless of how they are constructed.  The simplest propositional
+  truth is ` ( ph -> ph ) ` , which can be read "if something is true, then it
+  is true" - rather trivial and obvious, but nonetheless it must be proved from
+  the axioms (see Theorem id
+ ~ http://us.metamath.org/mpeuni/id.html
+ ).
+
+  Our system of propositional calculus consists of three basic axioms and
+  another axiom that defines the modus-ponens inference rule.  It is attributed
+  to Jan Lukasiewicz (pronounced woo-kah-SHAY-vitch) and was popularized by
+  Alonzo Church, who called it system P2.  (Thanks to Ted Ulrich for this
+  information.)  These axioms are ~ ax-1 , ~ ax-2 , ~ ax-3 , and (for modus
+  ponens) ~ ax-mp . Some closely followed texts include [Margaris] for the
+  axioms and [WhiteheadRussell] for the theorems.
+
+  The propositional calculus used here is the classical system widely used by
+  mathematicians.  In particular, this logic system accepts the "law of the
+  excluded middle" as proven in exmid
+ ~ http://us.metamath.org/mpeuni/exmid.html
+ , which says that a logical statement
+  is either true or not true.  This is an essential distinction of classical
+  logic and is not a theorem of intuitionistic logic.
+
+  All 194 axioms, definitions, and theorems for propositional calculus in
+  _Principia Mathematica_ (specifically *1.2 through *5.75) are axioms or
+  formally proven.  See the Bibliographic Cross-References at ~ mmbiblio.html
+  for a complete cross-reference from sources used to its formalization in the
+  Metamath Proof Explorer.
+
+$)
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Recursively define primitive wffs for propositional calculus
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( If ` ph ` is a wff, so is ` -. ph ` or "not ` ph ` ".  Part of the
+     recursive definition of a wff (well-formed formula).  In classical logic
+     (which is our logic), a wff is interpreted as either true or false.  So if
+     ` ph ` is true, then ` -. ph ` is false; if ` ph ` is false, then
+     ` -. ph ` is true.  Traditionally, Greek letters are used to represent
+     wffs, and we follow this convention.  In propositional calculus, we define
+     only wffs built up from other wffs, i.e. there is no starting or "atomic"
+     wff.  Later, in predicate calculus, we will extend the basic wff
+     definition by including atomic wffs ( weq
+ ~ http://us.metamath.org/mpeuni/weq.html
+ and wel
+ ~ http://us.metamath.org/mpeuni/wel.html
+ ). $)
+  wn $a wff -. ph $.
+
+  $( If ` ph ` and ` ps ` are wff's, so is ` ( ph -> ps ) ` or " ` ph ` implies
+     ` ps ` ".  Part of the recursive definition of a wff.  The resulting wff
+     is (interpreted as) false when ` ph ` is true and ` ps ` is false; it is
+     true otherwise.  Think of the truth table for an OR gate with input ` ph `
+     connected through an inverter.  After we state the axioms of propositional
+     calculus ( ~ ax-1 , ~ ax-2 , ~ ax-3 , and ~ ax-mp ) and define the
+     biconditional ( ~ df-bi ), the constant true ` T. ` ( df-tru
+ ~ http://us.metamath.org/mpeuni/df-tru.html
+ ), and the
+     constant false ` F. ` ( df-fal
+ ~ http://us.metamath.org/mpeuni/df-fal.html
+ ), we will be able to prove these truth
+     table values: ` ( ( T. -> T. ) <-> T. ) ` ( truimtru
+ ~ http://us.metamath.org/mpeuni/truimtru.html
+ ),
+     ` ( ( T. -> F. ) <-> F. ) ` ( truimfal
+ ~ http://us.metamath.org/mpeuni/truimfal.html
+ ), ` ( ( F. -> T. ) <-> T. ) `
+     ( falimtru
+ ~ http://us.metamath.org/mpeuni/falimtru.html
+ ), and ` ( ( F. -> F. ) <-> T. ) ` ( falimfal
+ ~ http://us.metamath.org/mpeuni/falimfal.html
+ ).  These
+     have straightforward meanings, for example, ` ( ( T. -> T. ) <-> T. ) `
+     just means "the value of ` ( T. -> T. ) ` is ` T. ` ".
+
+     The left-hand wff is called the antecedent, and the right-hand wff is
+     called the consequent.  In the case of ` ( ph -> ( ps -> ch ) ) ` , the
+     middle ` ps ` may be informally called either an antecedent or part of the
+     consequent depending on context.  Contrast with ` <-> ` ( ~ df-bi ),
+     ` /\ ` ( ~ df-an ), and ` \/ ` ( df-or
+ ~ http://us.metamath.org/mpeuni/df-or.html
+ ).
+
+     This is called "material implication" and the arrow is usually read as
+     "implies".  However, material implication is not identical to the meaning
+     of "implies" in natural language.  For example, the word "implies" may
+     suggest a causal relationship in natural language.  Material implication
+     does not require any causal relationship.  Also, note that in material
+     implication, if the consequent is true then the wff is always true (even
+     if the antecedent is false).  Thus, if "implies" means material
+     implication, it is true that "if the moon is made of green cheese that
+     implies that 5=5" (because 5=5).  Similarly, if the antecedent is false,
+     the wff is always true.  Thus, it is true that, "if the moon is made of
+     green cheese that implies that 5=7" (because the moon is not actually made
+     of green cheese).  A contradiction implies anything ( pm2.21i
+ ~ http://us.metamath.org/mpeuni/pm2.21i.html
+ ).  In
+     short, material implication has a very specific technical definition, and
+     misunderstandings of it are sometimes called "paradoxes of logical
+     implication". $)
+  wi $a wff ( ph -> ps ) $.
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  The axioms of propositional calculus
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
+  Propositional calculus (Axioms ~ ax-1 through ~ ax-3 and rule ~ ax-mp ) can
+  be thought of as asserting formulas that are universally "true" when their
+  variables are replaced by any combination of "true" and "false".
+  Propositional calculus was first formalized by Frege in 1879, using as his
+  axioms (in addition to rule ~ ax-mp ) the wffs ~ ax-1 , ~ ax-2 , pm2.04
+ ~ http://us.metamath.org/mpeuni/pm2.04.html
+ ,
+  con3
+ ~ http://us.metamath.org/mpeuni/con3.html
+ , notnot
+ ~ http://us.metamath.org/mpeuni/notnot.html
+ , and notnotr
+ ~ http://us.metamath.org/mpeuni/notnotr.html
+ .  Around 1930, Lukasiewicz simplified the
+  system by eliminating the third (which follows from the first two, as you can
+  see by looking at the proof of pm2.04
+ ~ http://us.metamath.org/mpeuni/pm2.04.html
+ ) and replacing the last three with
+  our ~ ax-3 .  (Thanks to Ted Ulrich for this information.)
+
+  The theorems of propositional calculus are also called _tautologies_.
+  Tautologies can be proved very simply using truth tables, based on the
+  true/false interpretation of propositional calculus.  To do this, we assign
+  all possible combinations of true and false to the wff variables and verify
+  that the result (using the rules described in ~ wi and ~ wn ) always
+  evaluates to true.  This is called the _semantic_ approach.  Our approach is
+  called the _syntactic_ approach, in which everything is derived from axioms.
+  A metatheorem called the Completeness Theorem for Propositional Calculus
+  shows that the two approaches are equivalent and even provides an algorithm
+  for automatically generating syntactic proofs from a truth table.  Those
+  proofs, however, tend to be long, since truth tables grow exponentially with
+  the number of variables, and the much shorter proofs that we show here were
+  found manually.
+
+$)
+
+  ${
+    $( Minor premise for modus ponens. $)
+    min $e |- ph $.
+    $( Major premise for modus ponens. $)
+    maj $e |- ( ph -> ps ) $.
+    $( Rule of Modus Ponens.  The postulated inference rule of propositional
+       calculus.  See, e.g., Rule 1 of [Hamilton] p. 73.  The rule says, "if
+       ` ph ` is true, and ` ph ` implies ` ps ` , then ` ps ` must also be
+       true".  This rule is sometimes called "detachment", since it detaches
+       the minor premise from the major premise.  "Modus ponens" is short for
+       "modus ponendo ponens", a Latin phrase that means "the mode that by
+       affirming affirms" - remark in [Sanford] p. 39.  This rule is similar to
+       the rule of modus tollens mto
+ ~ http://us.metamath.org/mpeuni/mto.html
+ .
+
+       Note:  In some web page displays such as the Statement List, the
+       symbols " ` & ` " and " ` => ` " informally indicate the relationship
+       between the hypotheses and the assertion (conclusion), abbreviating the
+       English words "and" and "implies".  They are not part of the formal
+       language.  (Contributed by NM, 30-Sep-1992.) $)
+    ax-mp $a |- ps $.
+  $}
+
+  $( Axiom _Simp_.  Axiom A1 of [Margaris] p. 49.  One of the 3 axioms of
+     propositional calculus.  The 3 axioms are also given as Definition 2.1 of
+     [Hamilton] p. 28.  This axiom is called _Simp_ or "the principle of
+     simplification" in _Principia Mathematica_ (Theorem *2.02 of
+     [WhiteheadRussell] p. 100) because "it enables us to pass from the joint
+     assertion of ` ph ` and ` ps ` to the assertion of ` ph ` simply".  It is
+     Proposition 1 of [Frege1879] p. 26, its first axiom.  (Contributed by NM,
+     30-Sep-1992.) $)
+  ax-1 $a |- ( ph -> ( ps -> ph ) ) $.
+
+  $( Axiom _Frege_.  Axiom A2 of [Margaris] p. 49.  One of the 3 axioms of
+     propositional calculus.  It "distributes" an antecedent over two
+     consequents.  This axiom was part of Frege's original system and is known
+     as _Frege_ in the literature; see Proposition 2 of [Frege1879] p. 26.  It
+     is also proved as Theorem *2.77 of [WhiteheadRussell] p. 108.  The other
+     direction of this axiom also turns out to be true, as demonstrated by
+     pm5.41
+ ~ http://us.metamath.org/mpeuni/pm5.41.html
+ .  (Contributed by NM, 30-Sep-1992.) $)
+  ax-2 $a |- ( ( ph -> ( ps -> ch ) ) -> ( ( ph -> ps ) -> ( ph -> ch ) ) ) $.
+
+  $( Axiom _Transp_.  Axiom A3 of [Margaris] p. 49.  One of the 3 axioms of
+     propositional calculus.  It swaps or "transposes" the order of the
+     consequents when negation is removed.  An informal example is that the
+     statement "if there are no clouds in the sky, it is not raining" implies
+     the statement "if it is raining, there are clouds in the sky".  This axiom
+     is called _Transp_ or "the principle of transposition" in _Principia
+     Mathematica_ (Theorem *2.17 of [WhiteheadRussell] p. 103).  We will also
+     use the term "contraposition" for this principle, although the reader is
+     advised that in the field of philosophical logic, "contraposition" has a
+     different technical meaning.  (Contributed by NM, 30-Sep-1992.)  Use its
+     alias con4
+ ~ http://us.metamath.org/mpeuni/con4.html
+ instead.  (New usage is discouraged.) $)
+  ax-3 $a |- ( ( -. ph -> -. ps ) -> ( ps -> ph ) ) $.
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Logical equivalence
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
+  Definition ~ df-bi in this section is our first definition, which
+  introduces and defines the biconditional connective ` <-> ` used to denote
+  logical equivalence.  We define a wff of the form ` ( ph <-> ps ) ` as an
+  abbreviation for ` -. ( ( ph -> ps ) -> -. ( ps -> ph ) ) ` .
+
+  Unlike most traditional developments, we have chosen not to have a separate
+  symbol such as "Df." to mean "is defined as".  Instead, we will later use the
+  biconditional connective for this purpose ( ~ df-an is its first use), as it
+  allows to use logic to manipulate definitions directly.  This greatly
+  simplifies many proofs since it eliminates the need for a separate mechanism
+  for introducing and eliminating definitions.
+
+  A note on definitions: definitions are required to be eliminable (that is, a
+  theorem stated in terms of the defined symbol can also be stated without it)
+  and conservative (that is, a theorem whose statement does not contain the
+  defined symbol can be proved without using that definition).  This means that
+  a definition does not increase the expressive power nor the deductive power,
+  respectively, of a theory.  On the other hand, definitions are often useful
+  to write shorter proofs, so in (i)set.mm we will generally not try to avoid
+  them.  This is why, for instance, some theorems which do not contain
+  disjunction in their statement are placed after the section on disjunction
+  because a shorter proof using disjunction is possible.
+
+$)
+
+  $( Declare the biconditional connective. $)
+  $c <-> $.
+
+  $( Extend wff definition to include the biconditional connective. $)
+  wb $a wff ( ph <-> ps ) $.
+
+  $( Define the biconditional (logical "iff" or "if and only if"), also called
+     biimplication.
+
+     Definition ~ df-bi in this section is our first definition, which
+     introduces and defines the biconditional connective ` <-> ` .  We define a
+     wff of the form ` ( ph <-> ps ) ` as an abbreviation for
+     ` -. ( ( ph -> ps ) -> -. ( ps -> ph ) ) ` .
+
+     Unlike most traditional developments, we have chosen not to have a
+     separate symbol such as "Df." to mean "is defined as".  Instead, we will
+     later use the biconditional connective for this purpose ( ~ df-an is its
+     first use), as it allows to use logic to manipulate definitions directly.
+     This greatly simplifies many proofs since it eliminates the need for a
+     separate mechanism for introducing and eliminating definitions.  Of
+     course, we cannot use this mechanism to define the biconditional itself,
+     since it hasn't been introduced yet.  Instead, we use a more general form
+     of definition, described as follows.
+
+     In its most general form, a definition is simply an assertion that
+     introduces a new symbol (or a new combination of existing symbols, as in
+     df-3an
+ ~ http://us.metamath.org/mpeuni/df-3an.html
+ ) that is eliminable and does not strengthen the existing
+     language.  The latter requirement means that the set of provable
+     statements not containing the new symbol (or new combination) should
+     remain exactly the same after the definition is introduced.  Our
+     definition of the biconditional may look unusual compared to most
+     definitions, but it strictly satisfies these requirements.
+
+     The justification for our definition is that if we mechanically replace
+     ` ( ph <-> ps ) ` (the definiendum i.e. the thing being defined) with
+     ` -. ( ( ph -> ps ) -> -. ( ps -> ph ) ) ` (the definiens i.e. the
+     defining expression) in the definition, the definition becomes the
+     previously proved theorem bijust
+ ~ http://us.metamath.org/mpeuni/bijust.html
+ .  It is impossible to use ~ df-bi to
+     prove any statement expressed in the original language that can't be
+     proved from the original axioms, because if we simply replace each
+     instance of ~ df-bi in the proof with the corresponding bijust
+ ~ http://us.metamath.org/mpeuni/bijust.html
+ instance,
+     we will end up with a proof from the original axioms.
+
+     Note that from Metamath's point of view, a definition is just another
+     axiom - i.e. an assertion we claim to be true - but from our high level
+     point of view, we are not strengthening the language.  To indicate this
+     fact, we prefix definition labels with "df-" instead of "ax-".  (This
+     prefixing is an informal convention that means nothing to the Metamath
+     proof verifier; it is just a naming convention for human readability.)
+
+     After we define the constant true ` T. ` ( df-tru
+ ~ http://us.metamath.org/mpeuni/df-tru.html
+ ) and the constant
+     false ` F. ` ( df-fal
+ ~ http://us.metamath.org/mpeuni/df-fal.html
+ ), we will be able to prove these truth table
+     values: ` ( ( T. <-> T. ) <-> T. ) ` ( trubitru
+ ~ http://us.metamath.org/mpeuni/trubitru.html
+ ),
+     ` ( ( T. <-> F. ) <-> F. ) ` ( trubifal
+ ~ http://us.metamath.org/mpeuni/trubifal.html
+ ), ` ( ( F. <-> T. ) <-> F. ) `
+     ( falbitru
+ ~ http://us.metamath.org/mpeuni/falbitru.html
+ ), and ` ( ( F. <-> F. ) <-> T. ) ` ( falbifal
+ ~ http://us.metamath.org/mpeuni/falbifal.html
+ ).
+
+     See dfbi1
+ ~ http://us.metamath.org/mpeuni/dfbi1.html
+ , dfbi2
+ ~ http://us.metamath.org/mpeuni/dfbi2.html
+ , and dfbi3
+ ~ http://us.metamath.org/mpeuni/dfbi3.html
+ for theorems suggesting typical
+     textbook definitions of ` <-> ` , showing that our definition has the
+     properties we expect.  Theorem dfbi1
+ ~ http://us.metamath.org/mpeuni/dfbi1.html
+ is particularly useful if we want
+     to eliminate ` <-> ` from an expression to convert it to primitives.
+     Theorem dfbi
+ ~ http://us.metamath.org/mpeuni/dfbi.html
+ shows this definition rewritten in an abbreviated form
+     after conjunction is introduced, for easier understanding.
+
+     Contrast with ` \/ ` ( df-or
+ ~ http://us.metamath.org/mpeuni/df-or.html
+ ), ` -> ` ( ~ wi ), ` -/\ ` ( df-nan
+ ~ http://us.metamath.org/mpeuni/df-nan.html
+ ),
+     and ` \/_ ` ( df-xor
+ ~ http://us.metamath.org/mpeuni/df-xor.html
+ ).  In some sense ` <-> ` returns true if two truth
+     values are equal; ` = ` ( df-cleq
+ ~ http://us.metamath.org/mpeuni/df-cleq.html
+ ) returns true if two classes are
+     equal.  (Contributed by NM, 27-Dec-1992.) $)
+  df-bi $a |- -. ( ( ( ph <-> ps ) -> -. ( ( ph -> ps ) -> -. ( ps -> ph ) ) )
+        -> -. ( -. ( ( ph -> ps ) -> -. ( ps -> ph ) ) -> ( ph <-> ps ) ) ) $.
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Logical conjunction
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
+  This section defines conjunction of two formulas, denoted by infix " ` /\ ` "
+  and read "and".  It is defined in terms of implication and negation, which is
+  possible in classical logic (but not in intuitionistic logic: see iset.mm).
+
+  After the definition, we briefly introduce conversion of simple expressions
+  to and from conjunction.  Two simple operations called importation ( imp
+ ~ http://us.metamath.org/mpeuni/imp.html
+ )
+  and exportation ( ex
+ ~ http://us.metamath.org/mpeuni/ex.html
+ ) follow.  In the propositions-as-types
+  interpretation, they correspond to uncurrying and currying respectively. They
+  are foundational for this section.  Most of the theorems proved here trace
+  back to them, mostly indirectly, in a layered fashion, where more complex
+  expressions are built from simpler ones.  Here are some of these successive
+  layers:
+  importation and exportation,
+  commutativity and associativity laws,
+  adding antecedents and simplifying,
+  conjunction of consequents,
+  syllogisms,
+  etc.
+
+  As indicated in the "note on definitions" in the section comment for logical
+  equivalence, some theorems containing only implication, negation and
+  conjunction are placed in the section after disjunction since theirs proofs
+  use disjunction (although this is not required since definitions are
+  conservative, see said section comment).
+
+$)
+
+  $( Declare connective for conjunction ("and"). $)
+  $c /\ $.
+
+  $( Extend wff definition to include conjunction ("and"). $)
+  wa $a wff ( ph /\ ps ) $.
+
+  $( Define conjunction (logical "and").  Definition of [Margaris] p. 49.  When
+     both the left and right operand are true, the result is true; when either
+     is false, the result is false.  For example, it is true that
+     ` ( 2 = 2 /\ 3 = 3 ) ` .  After we define the constant true ` T. `
+     ( df-tru
+ ~ http://us.metamath.org/mpeuni/df-tru.html
+ ) and the constant false ` F. ` ( df-fal
+ ~ http://us.metamath.org/mpeuni/df-fal.html
+ ), we will be able
+     to prove these truth table values: ` ( ( T. /\ T. ) <-> T. ) `
+     ( truantru
+ ~ http://us.metamath.org/mpeuni/truantru.html
+ ), ` ( ( T. /\ F. ) <-> F. ) ` ( truanfal
+ ~ http://us.metamath.org/mpeuni/truanfal.html
+ ),
+     ` ( ( F. /\ T. ) <-> F. ) ` ( falantru
+ ~ http://us.metamath.org/mpeuni/falantru.html
+ ), and
+     ` ( ( F. /\ F. ) <-> F. ) ` ( falanfal
+ ~ http://us.metamath.org/mpeuni/falanfal.html
+ ).
+
+     This is our first use of the biconditional connective in a definition; we
+     use the biconditional connective in place of the traditional "<=def=>",
+     which means the same thing, except that we can manipulate the
+     biconditional connective directly in proofs rather than having to rely on
+     an informal definition substitution rule.  Note that if we mechanically
+     substitute ` -. ( ph -> -. ps ) ` for ` ( ph /\ ps ) ` , we end up with an
+     instance of previously proved theorem biid
+ ~ http://us.metamath.org/mpeuni/biid.html
+ .  This is the justification
+     for the definition, along with the fact that it introduces a new symbol
+     ` /\ ` .  Contrast with ` \/ ` ( df-or
+ ~ http://us.metamath.org/mpeuni/df-or.html
+ ), ` -> ` ( ~ wi ), ` -/\ `
+     ( df-nan
+ ~ http://us.metamath.org/mpeuni/df-nan.html
+ ), and ` \/_ ` ( df-xor
+ ~ http://us.metamath.org/mpeuni/df-xor.html
+ ).  (Contributed by NM,
+     5-Jan-1993.) $)
+  df-an $a |- ( ( ph /\ ps ) <-> -. ( ph -> -. ps ) ) $.
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  The conditional operator for propositions
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
+  This subsection introduces the conditional operator for propositions, denoted
+  by ` if- ( ph , ps , ch ) ` (see df-ifp
+ ~ http://us.metamath.org/mpeuni/df-ifp.html
+ ).  It is the analogue for
+  propositions of the conditional operator for classes, denoted by
+  ` if ( ph , A , B ) ` (see df-if
+ ~ http://us.metamath.org/mpeuni/df-if.html
+ ).
+
+$)
+
+  $( Comma.  Also used later for adders, pairs, tuples, etc. $)
+  $c , $.
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  True and false constants
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Universal quantifier for use by df-tru
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+
+  Even though it is not ordinarily part of propositional calculus, the
+  universal quantifier ` A. ` is introduced here so that the soundness of
+  Definition df-tru
+ ~ http://us.metamath.org/mpeuni/df-tru.html
+ can be checked by the same algorithm that is used for
+  predicate calculus.  Its first real use is in Definition ~ df-ex in the
+  predicate calculus section below.  For those who want propositional calculus
+  to be self-contained, i.e., to use wff variables only, the alternate
+  Definition dftru2
+ ~ http://us.metamath.org/mpeuni/dftru2.html
+ may be adopted and this subsection moved down to the
+  start of the subsection with ~ wex below.  However, the use of dftru2
+ ~ http://us.metamath.org/mpeuni/dftru2.html
+ as a
+  definition requires a more elaborate definition checking algorithm that we
+  prefer to avoid.
+
+$)
+
+  $( Declare new symbols needed for predicate calculus. $)
+  $c A. $.  $( "inverted A" universal quantifier (read:  "for all") $)
+  $c setvar $.
+
+  ${
+    $v x $.
+    $( Let ` x ` be an individual variable (temporary declaration). $)
+    vx.wal $f setvar x $.
+    $( Extend wff definition to include the universal quantifier ("for all").
+       ` A. x ph ` is read " ` ph ` (phi) is true for all ` x ` ".  Typically,
+       in its final application ` ph ` would be replaced with a wff containing
+       a (free) occurrence of the variable ` x ` , for example ` x = y ` .  In
+       a universe with a finite number of objects, "for all" is equivalent to a
+       big conjunction (AND) with one wff for each possible case of ` x ` .
+       When the universe is infinite (as with set theory), such a
+       propositional-calculus equivalent is not possible because an infinitely
+       long formula has no meaning, but conceptually the idea is the same. $)
+    wal $a wff A. x ph $.
+  $}
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Equality predicate for use by df-tru
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+
+  Even though it is not ordinarily part of propositional calculus, the equality
+  predicate ` = ` is introduced here so that the soundness of definition
+  df-tru
+ ~ http://us.metamath.org/mpeuni/df-tru.html
+ can be checked by the same algorithm as is used for predicate
+  calculus.  Its first real use is in Theorem weq
+ ~ http://us.metamath.org/mpeuni/weq.html
+ in the predicate calculus
+  section below.  For those who want propositional calculus to be
+  self-contained, i.e., to use wff variables only, the alternate definition
+  dftru2
+ ~ http://us.metamath.org/mpeuni/dftru2.html
+ may be adopted and this subsection moved down to just above weq
+ ~ http://us.metamath.org/mpeuni/weq.html
+  below.  However, the use of dftru2
+ ~ http://us.metamath.org/mpeuni/dftru2.html
+ as a definition requires a more
+  elaborate definition checking algorithm that we prefer to avoid.
+
+$)
+
+  $c class $.
+
+  ${
+    $v x $.
+    $( Let ` x ` be an individual variable (temporary declaration). $)
+    vx.cv $f setvar x $.
+    $( This syntax construction states that a variable ` x ` , which has been
+       declared to be a setvar variable by $f statement vx, is also a class
+       expression.  This can be justified informally as follows.  We know that
+       the class builder ` { y | y e. x } ` is a class by cab
+ ~ http://us.metamath.org/mpeuni/cab.html
+ .  Since (when
+       ` y ` is distinct from ` x ` ) we have ` x = { y | y e. x } ` by
+       cvjust
+ ~ http://us.metamath.org/mpeuni/cvjust.html
+ , we can argue that the syntax " ` class x ` " can be viewed as
+       an abbreviation for " ` class { y | y e. x } ` ".  See the discussion
+       under the definition of class in [Jech] p. 4 showing that "Every set can
+       be considered to be a class".
+
+       While it is tempting and perhaps occasionally useful to view ~ cv as a
+       "type conversion" from a setvar variable to a class variable, keep in
+       mind that ~ cv is intrinsically no different from any other
+       class-building syntax such as cab
+ ~ http://us.metamath.org/mpeuni/cab.html
+ , cun
+ ~ http://us.metamath.org/mpeuni/cun.html
+ , or c0
+ ~ http://us.metamath.org/mpeuni/c0.html
+ .
+
+       For a general discussion of the theory of classes and the role of ~ cv ,
+       see ~ mmset.html#class .
+
+       (The description above applies to set theory, not predicate calculus.
+       The purpose of introducing ` class x ` here, and not in set theory where
+       it belongs, is to allow to express, i.e., "prove", the weq
+ ~ http://us.metamath.org/mpeuni/weq.html
+ of
+       predicate calculus from the ~ wceq of set theory, so that we do not
+       overload the ` = ` connective with two syntax definitions.  This is done
+       to prevent ambiguity that would complicate some Metamath parsers.) $)
+    cv $a class x $.
+  $}
+
+  $( Declare the equality predicate symbol. $)
+  $c = $.  $( Equal sign (read:  'is equal to') $)
+
+  ${
+    $v A $.
+    $v B $.
+    $( Temporary declarations of ` A ` and ` B ` . $)
+    cA.wceq $f class A $.
+    cB.wceq $f class B $.
+    $( Extend wff definition to include class equality.
+
+       For a general discussion of the theory of classes, see
+       ~ mmset.html#class .
+
+       (The purpose of introducing ` wff A = B ` here, and not in set theory
+       where it belongs, is to allow to express, i.e., "prove", the weq
+ ~ http://us.metamath.org/mpeuni/weq.html
+ of
+       predicate calculus in terms of the ~ wceq of set theory, so that we do
+       not "overload" the ` = ` connective with two syntax definitions.  This
+       is done to prevent ambiguity that would complicate some Metamath
+       parsers.  For example, some parsers - although not the Metamath program
+       - stumble on the fact that the ` = ` in ` x = y ` could be the ` = ` of
+       either weq
+ ~ http://us.metamath.org/mpeuni/weq.html
+ or ~ wceq , although mathematically it makes no difference.
+       The class variables ` A ` and ` B ` are introduced temporarily for the
+       purpose of this definition but otherwise not used in predicate calculus.
+       See df-cleq
+ ~ http://us.metamath.org/mpeuni/df-cleq.html
+ for more information on the set theory usage of
+       ~ wceq .) $)
+    wceq $a wff A = B $.
+  $}
+
+
+
+$(
+#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
+  Predicate calculus with equality:  Tarski's system S2 (1 rule, 6 schemes)
+#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
+
+  Here we extend the language of wffs with predicate calculus, which allows
+  to talk about individual objects in a domain of discourse (which for us will
+  be the universe of all sets, so we call them "setvar variables") and make
+  true/false statements about predicates, which are relationships between
+  objects, such as whether or not two objects are equal.  In addition, we
+  introduce universal quantification ("for all", e.g., ~ ax-4 ) in order to
+  make statements about whether a wff holds for every object in the domain of
+  discourse.  Later we introduce existential quantification ("there exists",
+  ~ df-ex ) which is defined in terms of universal quantification.
+
+  Our axioms are really axiom _schemes_, and our wff and setvar variables are
+  metavariables ranging over expressions in an underlying "object language".
+  This is explained here:  ~ mmset.html#axiomnote .
+
+  Our axiom system starts with the predicate calculus axiom schemes system S2
+  of Tarski defined in his 1965 paper, "A Simplified Formalization of Predicate
+  Logic with Identity" [Tarski].  System S2 is defined in the last paragraph on
+  p. 77, and repeated on p. 81 of [KalishMontague].  We do not include scheme
+  B5 (our sp
+ ~ http://us.metamath.org/mpeuni/sp.html
+ ) of system S2 since [KalishMontague] shows it to be logically
+  redundant (Lemma 9, p. 87, which we prove as Theorem spw
+ ~ http://us.metamath.org/mpeuni/spw.html
+ below).
+
+  Theorem spw
+ ~ http://us.metamath.org/mpeuni/spw.html
+ can be used to prove any _instance_ of sp
+ ~ http://us.metamath.org/mpeuni/sp.html
+ having mutually
+  distinct setvar variables and no wff metavariables.  However, it seems that
+  sp
+ ~ http://us.metamath.org/mpeuni/sp.html
+ in its general form cannot be derived from only Tarski's schemes.  We do
+  not include B5 i.e. sp
+ ~ http://us.metamath.org/mpeuni/sp.html
+ as part of what we call "Tarski's system" because we
+  want it to be the smallest set of axioms that is logically complete with
+  no redundancies.  We later prove sp
+ ~ http://us.metamath.org/mpeuni/sp.html
+ as Theorem ~ axc5 using the auxiliary
+  axiom schemes that make our system metalogically complete.
+
+  Our version of Tarski's system S2 consists of propositional calculus
+  ( ~ ax-mp , ~ ax-1 , ~ ax-2 , ~ ax-3 ) plus ~ ax-gen , ~ ax-4 , ~ ax-5 ,
+  ~ ax-6 , ~ ax-7 , ~ ax-8 , and ax-9
+ ~ http://us.metamath.org/mpeuni/ax-9.html
+ .  The last three are equality axioms
+  that represent three sub-schemes of Tarski's scheme B8.  Due to its
+  side-condition ("where ` ph ` is an atomic formula and ` ps ` is obtained by
+  replacing an occurrence of the variable ` x ` by the variable ` y ` "), we
+  cannot represent his B8 directly without greatly complicating our scheme
+  language, but the simpler schemes ~ ax-7 , ~ ax-8 , and ax-9
+ ~ http://us.metamath.org/mpeuni/ax-9.html
+ are sufficient
+  for set theory and much easier to work with.
+
+  Tarski's system is exactly equivalent to the traditional axiom system in most
+  logic textbooks but has the advantage of being easy to manipulate with a
+  computer program, and its simpler metalogic (with no built-in notions of
+  "free variable" and "proper substitution") is arguably easier for a
+  non-logician human to follow step by step in a proof (where "follow" means
+  being able to identify the substitutions that were made, without necessarily
+  a higher-level understanding).  In particular, it is logically complete in
+  that it can derive all possible object-language theorems of predicate
+  calculus with equality, i.e., the same theorems as the traditional system can
+  derive.
+
+  However, for efficiency (and indeed a key feature that makes Metamath
+  successful), our system is designed to derive reusable theorem schemes
+  (rather than object-language theorems) from other schemes.  From this
+  "metalogical" point of view, Tarski's S2 is not complete.  For example, we
+  cannot derive scheme sp
+ ~ http://us.metamath.org/mpeuni/sp.html
+ , even though (using spw
+ ~ http://us.metamath.org/mpeuni/spw.html
+ ) we can derive all
+  instances of it that do not involve wff metavariables or bundled setvar
+  variables.  (Two setvar variables are "bundled" if they can be substituted
+  with the same setvar variable, i.e., do not have a "$d" disjoint variable
+  condition.)  Later we will introduce auxiliary axiom schemes ax-10
+ ~ http://us.metamath.org/mpeuni/ax-10.html
+ ,
+  ax-11
+ ~ http://us.metamath.org/mpeuni/ax-11.html
+ , ~ ax-12 , and ax-13
+ ~ http://us.metamath.org/mpeuni/ax-13.html
+ that are metatheorems of Tarski's system
+  (i.e. are logically redundant) but which give our system the property of
+  "scheme completeness", allowing us to prove directly (instead of, say,
+  by induction on formula length) all possible schemes that can be expressed in
+  our language.
+
+$)
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Universal quantifier (continued); define "exists" and "not free"
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
+  The universal quantifier was introduced above in ~ wal for use by df-tru
+ ~ http://us.metamath.org/mpeuni/df-tru.html
+ .
+  See the comments in that section.  In this section, we continue with the
+  first "real" use of it.
+
+$)
+
+  $( Declare some names for individual variables. $)
+  $v x $.
+  $v y $.
+  $v z $.
+
+  $v v $.
+  $v u $.
+  $v t $.
+  $( Let ` x ` be an individual variable. $)
+  vx $f setvar x $.
+  $( Let ` y ` be an individual variable. $)
+  vy $f setvar y $.
+  $( Let ` z ` be an individual variable. $)
+  vz $f setvar z $.
+
+  $( Let ` v ` be an individual variable. $)
+  vv $f setvar v $.
+  $( Let ` u ` be an individual variable. $)
+  vu $f setvar u $.
+  $( Let ` t ` be an individual variable. $)
+  vt $f setvar t $.
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Existential quantifier
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  $( Declare the existential quantifier symbol. $)
+  $c E. $.
+
+  $( Extend wff definition to include the existential quantifier ("there
+     exists"). $)
+  wex $a wff E. x ph $.
+
+  $( Define existential quantification. ` E. x ph ` means "there exists at
+     least one set ` x ` such that ` ph ` is true".  Dual of alex
+ ~ http://us.metamath.org/mpeuni/alex.html
+ .  See also
+     the dual pair alnex
+ ~ http://us.metamath.org/mpeuni/alnex.html
+ / exnal
+ ~ http://us.metamath.org/mpeuni/exnal.html
+ .  Definition of [Margaris] p. 49.
+     (Contributed by NM, 10-Jan-1993.) $)
+  df-ex $a |- ( E. x ph <-> -. A. x -. ph ) $.
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Rule scheme ax-gen (Generalization)
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  ${
+    ax-gen.1 $e |- ph $.
+    $( Rule of (universal) generalization.  In our axiomatization, this is the
+       only postulated (that is, axiomatic) rule of inference of predicate
+       calculus (together with the rule of modus ponens ~ ax-mp of
+       propositional calculus).  See, e.g., Rule 2 of [Hamilton] p. 74.  This
+       rule says that if something is unconditionally true, then it is true for
+       all values of a variable.  For example, if we have proved ` x = x ` ,
+       then we can conclude ` A. x x = x ` or even ` A. y x = x ` .  Theorem
+       altru
+ ~ http://us.metamath.org/mpeuni/altru.html
+ shows the special case ` A. x T. ` .  The converse rule of
+       inference spi
+ ~ http://us.metamath.org/mpeuni/spi.html
+ (universal instantiation, or universal specialization)
+       shows that we can also go the other way: in other words, we can add or
+       remove universal quantifiers from the beginning of any theorem as
+       required.  Note that the closed form ` ( ph -> A. x ph ) ` need not hold
+       (but may hold in special cases, see ~ ax-5 ).  (Contributed by NM,
+       3-Jan-1993.) $)
+    ax-gen $a |- A. x ph $.
+  $}
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Axiom scheme ax-4 (Quantified Implication)
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( Axiom of Quantified Implication.  Axiom C4 of [Monk2] p. 105 and Theorem
+     19.20 of [Margaris] p. 90.  It is restated as alim
+ ~ http://us.metamath.org/mpeuni/alim.html
+ for labeling
+     consistency.  It should be used only by alim
+ ~ http://us.metamath.org/mpeuni/alim.html
+ .  (Contributed by NM,
+     21-May-2008.)  Use alim
+ ~ http://us.metamath.org/mpeuni/alim.html
+ instead.  (New usage is discouraged.) $)
+  ax-4 $a |- ( A. x ( ph -> ps ) -> ( A. x ph -> A. x ps ) ) $.
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Axiom scheme ax-5 (Distinctness) - first use of $d
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  ${
+    $d x ph $.
+    $( Axiom of Distinctness.  This axiom quantifies a variable over a formula
+       in which it does not occur.  Axiom C5 in [Megill] p. 444 (p. 11 of the
+       preprint).  Also appears as Axiom B6 (p. 75) of system S2 of [Tarski]
+       p. 77 and Axiom C5-1 of [Monk2] p. 113.
+
+       (See comments in ~ ax5ALT about the logical redundancy of ~ ax-5 in the
+       presence of our obsolete axioms.)
+
+       This axiom essentially says that if ` x ` does not occur in ` ph ` ,
+       i.e. ` ph ` does not depend on ` x ` in any way, then we can add the
+       quantifier ` A. x ` to ` ph ` with no further assumptions.  By sp
+ ~ http://us.metamath.org/mpeuni/sp.html
+ , we
+       can also remove the quantifier (unconditionally).
+
+       For an explanation of disjoint variable conditions, see
+       ~ https://us.metamath.org/mpeuni/mmset.html#distinct .  (Contributed by
+       NM, 10-Jan-1993.) $)
+    ax-5 $a |- ( ph -> A. x ph ) $.
+  $}
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Axiom scheme ax-6 (Existence)
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( Axiom of Existence.  One of the equality and substitution axioms of
+     predicate calculus with equality.  This axiom tells us that at least one
+     thing exists.  In this form (not requiring that ` x ` and ` y ` be
+     distinct) it was used in an axiom system of Tarski (see Axiom B7' in
+     footnote 1 of [KalishMontague] p. 81.)  It is equivalent to axiom scheme
+     C10' in [Megill] p. 448 (p. 16 of the preprint); the equivalence is
+     established by axc10
+ ~ http://us.metamath.org/mpeuni/axc10.html
+ and ~ ax6fromc10 .  A more convenient form of this
+     axiom is ax6e
+ ~ http://us.metamath.org/mpeuni/ax6e.html
+ , which has additional remarks.
+
+     Raph Levien proved the independence of this axiom from the other logical
+     axioms on 12-Apr-2005.  See item 16 at
+     ~ https://us.metamath.org/award2003.html .
+
+     ~ ax-6 can be proved from the weaker version ax6v
+ ~ http://us.metamath.org/mpeuni/ax6v.html
+ requiring that the
+     variables be distinct; see Theorem ax6
+ ~ http://us.metamath.org/mpeuni/ax6.html
+ .
+
+     ~ ax-6 can also be proved from the Axiom of Separation (in the form that
+     we use that axiom, where free variables are not universally quantified).
+     See Theorem ax6vsep
+ ~ http://us.metamath.org/mpeuni/ax6vsep.html
+ .
+
+     Except by ax6v
+ ~ http://us.metamath.org/mpeuni/ax6v.html
+ , this axiom should not be referenced directly.  Instead,
+     use Theorem ax6
+ ~ http://us.metamath.org/mpeuni/ax6.html
+ .  (Contributed by NM, 10-Jan-1993.)
+     (New usage is discouraged.) $)
+  ax-6 $a |- -. A. x -. x = y $.
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Axiom scheme ax-7 (Equality)
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( Axiom of Equality.  One of the equality and substitution axioms of
+     predicate calculus with equality.  It states that equality is a
+     right-Euclidean binary relation (this is similar, but not identical, to
+     being transitive, which is proved as equtr
+ ~ http://us.metamath.org/mpeuni/equtr.html
+ ).  This axiom scheme is a
+     sub-scheme of Axiom Scheme B8 of system S2 of [Tarski], p. 75, whose
+     general form cannot be represented with our notation.  Also appears as
+     Axiom C7 of [Monk2] p. 105 and Axiom Scheme C8' in [Megill] p. 448 (p. 16
+     of the preprint).
+
+     The equality symbol was invented in 1557 by Robert Recorde.  He chose a
+     pair of parallel lines of the same length because "noe .2. thynges, can be
+     moare equalle".
+
+     We prove in ax7
+ ~ http://us.metamath.org/mpeuni/ax7.html
+ that this axiom can be recovered from its weakened
+     version ax7v
+ ~ http://us.metamath.org/mpeuni/ax7v.html
+ where ` x ` and ` y ` are assumed to be disjoint variables.
+     In particular, the only theorem referencing ~ ax-7 should be ax7v
+ ~ http://us.metamath.org/mpeuni/ax7v.html
+ .  See
+     the comment of ax7v
+ ~ http://us.metamath.org/mpeuni/ax7v.html
+ for more details on these matters.  (Contributed by
+     NM, 10-Jan-1993.)  (Revised by BJ, 7-Dec-2020.)  Use ax7
+ ~ http://us.metamath.org/mpeuni/ax7.html
+ instead.
+     (New usage is discouraged.) $)
+  ax-7 $a |- ( x = y -> ( x = z -> y = z ) ) $.
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Membership predicate
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( Declare the membership predicate symbol. $)
+  $c e. $.  $( Stylized lowercase Greek letter epsilon. $)
+
+  ${
+    $v A $.
+    $v B $.
+    wcel.cA $f class A $.
+    wcel.cB $f class B $.
+    $( Extend wff definition to include the membership connective between
+       classes.
+
+       For a general discussion of the theory of classes, see
+       ~ mmset.html#class .
+
+       The purpose of introducing ` wff A e. B ` here is to allow to prove the
+       wel
+ ~ http://us.metamath.org/mpeuni/wel.html
+ of predicate calculus in terms of the ~ wcel of set theory, so
+       that we do not overload the ` e. ` connective with two syntax
+       definitions.  This is done to prevent ambiguity that would complicate
+       some Metamath parsers.  The class variables ` A ` and ` B ` are
+       introduced temporarily for the purpose of this definition but otherwise
+       not used in predicate calculus.  See df-clab
+ ~ http://us.metamath.org/mpeuni/df-clab.html
+ for more information on
+       the set theory usage of ~ wcel . $)
+    wcel $a wff A e. B $.
+  $}
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Axiom scheme ax-8 (Left Equality for Binary Predicate)
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( Axiom of Left Equality for Binary Predicate.  One of the equality and
+     substitution axioms for a non-logical predicate in our predicate calculus
+     with equality.  It substitutes equal variables into the left-hand side of
+     an arbitrary binary predicate ` e. ` , which we will use for the set
+     membership relation when set theory is introduced.  This axiom scheme is a
+     sub-scheme of Axiom Scheme B8 of system S2 of [Tarski], p. 75, whose
+     general form cannot be represented with our notation.  Also appears as
+     Axiom scheme C12' in [Megill] p. 448 (p. 16 of the preprint).
+     "Non-logical" means that the predicate is not a primitive of predicate
+     calculus proper but instead is an extension to it.  "Binary" means that
+     the predicate has two arguments.  In a system of predicate calculus with
+     equality, like ours, equality is not usually considered to be a
+     non-logical predicate.  In systems of predicate calculus without equality,
+     it typically would be.
+
+     We prove in ax8
+ ~ http://us.metamath.org/mpeuni/ax8.html
+ that this axiom can be recovered from its weakened
+     version ax8v
+ ~ http://us.metamath.org/mpeuni/ax8v.html
+ where ` x ` and ` y ` are assumed to be disjoint variables.
+     In particular, the only theorem referencing ~ ax-8 should be ax8v
+ ~ http://us.metamath.org/mpeuni/ax8v.html
+ .  See
+     the comment of ax8v
+ ~ http://us.metamath.org/mpeuni/ax8v.html
+ for more details on these matters.  (Contributed by
+     NM, 30-Jun-1993.)  (Revised by BJ, 7-Dec-2020.)  Use ax8
+ ~ http://us.metamath.org/mpeuni/ax8.html
+ instead.
+     (New usage is discouraged.) $)
+  ax-8 $a |- ( x = y -> ( x e. z -> y e. z ) ) $.
+
+
+
+
+$(
+#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
+  Predicate calculus with equality:  Auxiliary axiom schemes (4 schemes)
+#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
+
+  In this section we introduce four additional schemes ax-10
+ ~ http://us.metamath.org/mpeuni/ax-10.html
+ , ax-11
+ ~ http://us.metamath.org/mpeuni/ax-11.html
+ ,
+  ~ ax-12 , and ax-13
+ ~ http://us.metamath.org/mpeuni/ax-13.html
+ that are not part of Tarski's system but can be proved
+  (outside of Metamath) as theorem schemes of Tarski's system.  These are
+  needed to give our system the property of "scheme completeness", which
+  means that we can prove (with Metamath) all possible theorem schemes
+  expressible in our language of wff metavariables ranging over object-language
+  wffs, and setvar variables ranging over object-language individual variables.
+
+  To show that these schemes are valid metatheorems of Tarski's system S2,
+  above we proved from Tarski's system theorems ax10w
+ ~ http://us.metamath.org/mpeuni/ax10w.html
+ , ax11w
+ ~ http://us.metamath.org/mpeuni/ax11w.html
+ , ax12w
+ ~ http://us.metamath.org/mpeuni/ax12w.html
+ ,
+  and ax13w
+ ~ http://us.metamath.org/mpeuni/ax13w.html
+ , which show that any object-language instance of these schemes
+  (emulated by having no wff metavariables and requiring all setvar variables
+  to be mutually distinct) can be proved using only the schemes in Tarski's
+  system S2.
+
+  An open problem is to show that these four additional schemes are mutually
+  _metalogically_ independent and metalogically independent from Tarski's.  So
+  far, independence of ~ ax-12 from all others has been shown, and
+  independence of Tarski's ~ ax-6 from all others has been shown; see
+  items 9a and 11 on ~ https://us.metamath.org/award2003.html .
+
+$)
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Axiom scheme ax-12 (Substitution)
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( Axiom of Substitution.  One of the 5 equality axioms of predicate
+     calculus.  The final consequent ` A. x ( x = y -> ph ) ` is a way of
+     expressing " ` y ` substituted for ` x ` in wff ` ph ` " (cf. sb6
+ ~ http://us.metamath.org/mpeuni/sb6.html
+ ).  It
+     is based on Lemma 16 of [Tarski] p. 70 and Axiom C8 of [Monk2] p. 105,
+     from which it can be proved by cases.
+
+     The original version of this axiom was ~ ax-c15 and was replaced with this
+     shorter ~ ax-12 in Jan. 2007.  The old axiom is proved from this one as
+     Theorem axc15
+ ~ http://us.metamath.org/mpeuni/axc15.html
+ .  Conversely, this axiom is proved from ~ ax-c15 as
+     Theorem ax12
+ ~ http://us.metamath.org/mpeuni/ax12.html
+ .
+
+     Juha Arpiainen proved the metalogical independence of this axiom (in the
+     form of the older axiom ~ ax-c15 ) from the others on 19-Jan-2006.  See
+     item 9a at ~ https://us.metamath.org/award2003.html .
+
+     See ax12v
+ ~ http://us.metamath.org/mpeuni/ax12v.html
+ and ax12v2
+ ~ http://us.metamath.org/mpeuni/ax12v2.html
+ for other equivalents of this axiom that (unlike
+     this axiom) have distinct variable restrictions.
+
+     This axiom scheme is logically redundant (see ax12w
+ ~ http://us.metamath.org/mpeuni/ax12w.html
+ ) but is used as an
+     auxiliary axiom scheme to achieve scheme completeness.  (Contributed by
+     NM, 22-Jan-2007.)  (New usage is discouraged.) $)
+  ax-12 $a |- ( x = y -> ( A. y ph -> A. x ( x = y -> ph ) ) ) $.
+
+
+
+
+
+$(
+###############################################################################
+  ZF (ZERMELO-FRAENKEL) SET THEORY
+###############################################################################
+
+  Set theory uses the formalism of propositional and predicate calculus to
+  assert properties of arbitrary mathematical objects called "sets".  A set can
+  be an element of another set, and this relationship is indicated by the
+  ` e. ` symbol.  Starting with the simplest mathematical object, called the
+  empty set, set theory builds up more and more complex structures whose
+  existence follows from the axioms, eventually resulting in extremely
+  complicated sets that we identify with the real numbers and other familiar
+  mathematical objects.
+
+  A simplistic concept of sets, sometimes called "naive set theory", is
+  vulnerable to a paradox called "Russell's Paradox" ( ru
+ ~ http://us.metamath.org/mpeuni/ru.html
+ ), a discovery that
+  revolutionized the foundations of mathematics and logic.  Russell's Paradox
+  spawned the development of set theories that countered the paradox, including
+  the ZF set theory that is most widely used and is defined here.
+
+  Except for Extensionality, the axioms basically say, "given an arbitrary set
+  x (and, in the cases of Replacement and Regularity, provided that an
+  antecedent is satisfied), there exists another set y based on or constructed
+  from it, with the stated properties".  (The axiom of extensionality can also
+  be restated this way as shown by axexte
+ ~ http://us.metamath.org/mpeuni/axexte.html
+ .) The individual axiom links
+  provide more detailed descriptions.  We derive the redundant ZF axioms of
+  Separation, Null Set, and Pairing from the others as theorems.
+
+$)
+
+
+
+
+$(
+#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
+  ZF Set Theory - start with the Axiom of Extensionality
+#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
+$)
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Classes
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Class equality
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+
+  This section introduces class equality in df-cleq
+ ~ http://us.metamath.org/mpeuni/df-cleq.html
+ .
+
+  Note that apart from the local introduction of class variables to state the
+  syntax axioms ~ wceq and ~ wcel , this section is the first to use class
+  variables.  Therefore, the file set.mm contains declarations of class
+  variables at the beginning of this section (not visible on the webpages).
+
+$)
+
+
+  $v A $.
+  $v B $.
+
+  $v R $.
+
+
+  $( Let ` A ` be a class variable. $)
+  cA $f class A $.
+  $( Let ` B ` be a class variable. $)
+  cB $f class B $.
+
+
+  $( Let ` R ` be a class variable. $)
+  cR $f class R $.
+
+  $v s $.
+
+
+  $( Let ` s ` be an individual variable. $)
+  vs $f setvar s $.
+
+
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Class membership
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    $d x y z t u v A $.  $d x y z t u v B $.
+    df-clel.1 $e |- ( y e. z <-> E. u ( u = y /\ u e. z ) ) $.
+    df-clel.2 $e |- ( t e. t <-> E. v ( v = t /\ v e. t ) ) $.
+    $( Define the membership connective between classes.  Theorem 6.3 of
+       [Quine] p. 41, or Proposition 4.6 of [TakeutiZaring] p. 13, which we
+       adopt as a definition.  See these references for its metalogical
+       justification.
+
+       The hypotheses express that all instances of the conclusion where class
+       variables are replaced with setvar variables hold.  Therefore, this
+       definition merely extends to class variables something that is true for
+       setvar variables, hence is conservative.  This is only a proof sketch of
+       conservativity; for details see Appendix of [Levy] p. 357.  This is the
+       reason why we call this axiomatic statement a "definition", even though
+       it does not have the usual form of a definition.  If we required a
+       definition to have the usual form, we would call ~ df-clel an axiom.
+
+       See also comments under df-clab
+ ~ http://us.metamath.org/mpeuni/df-clab.html
+ , df-cleq
+ ~ http://us.metamath.org/mpeuni/df-cleq.html
+ , and eqabb
+ ~ http://us.metamath.org/mpeuni/eqabb.html
+ .
+
+       Alternate characterizations of ` A e. B ` when either ` A ` or ` B ` is
+       a set are given by clel2g
+ ~ http://us.metamath.org/mpeuni/clel2g.html
+ , clel3g
+ ~ http://us.metamath.org/mpeuni/clel3g.html
+ , and clel4g
+ ~ http://us.metamath.org/mpeuni/clel4g.html
+ .
+
+       This is called the "axiom of membership" by [Levy] p. 338, who treats
+       the theory of classes as an extralogical extension to our logic and set
+       theory axioms.
+
+       While the three class definitions df-clab
+ ~ http://us.metamath.org/mpeuni/df-clab.html
+ , df-cleq
+ ~ http://us.metamath.org/mpeuni/df-cleq.html
+ , and ~ df-clel
+       are eliminable and conservative and thus meet the requirements for sound
+       definitions, they are technically axioms in that they do not satisfy the
+       requirements for the current definition checker.  The proofs of
+       conservativity require external justification that is beyond the scope
+       of the definition checker.
+
+       For a general discussion of the theory of classes, see
+       ~ mmset.html#class .  (Contributed by NM, 26-May-1993.)  (Revised by BJ,
+       27-Jun-2019.) $)
+    df-clel $a |- ( A e. B <-> E. x ( x = A /\ x e. B ) ) $.
+  $}
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Subclasses and subsets, proper subclasses and subsets
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Subclasses and subsets
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  $c C_ $.
+
+  $( Syntax for the subclass predicate. $)
+  wss $a wff A C_ B $.
+
+  ${
+    $d A x $.  $d B x $.
+    $( Define the subclass relationship.  Definition 5.9 of [TakeutiZaring]
+       p. 17.  For example, ` { 1 , 2 } C_ { 1 , 2 , 3 } ` ( ~ ex-ss ).  Note
+       that ` A C_ A ` (proved in ssid
+ ~ http://us.metamath.org/mpeuni/ssid.html
+ ).  Contrast this relationship with
+       the relationship ` A C. B ` (as will be defined in df-pss
+ ~ http://us.metamath.org/mpeuni/df-pss.html
+ ).  For an
+       alternative definition, not requiring a dummy variable, see dfss2
+ ~ http://us.metamath.org/mpeuni/dfss2.html
+ .
+       Other possible definitions are given by dfss3
+ ~ http://us.metamath.org/mpeuni/dfss3.html
+ , dfss4
+ ~ http://us.metamath.org/mpeuni/dfss4.html
+ , sspss
+ ~ http://us.metamath.org/mpeuni/sspss.html
+ ,
+       ssequn1
+ ~ http://us.metamath.org/mpeuni/ssequn1.html
+ , ssequn2
+ ~ http://us.metamath.org/mpeuni/ssequn2.html
+ , sseqin2
+ ~ http://us.metamath.org/mpeuni/sseqin2.html
+ , and ssdif0
+ ~ http://us.metamath.org/mpeuni/ssdif0.html
+ .
+
+       We prefer the label "ss" ("subset") for ` C_ ` , despite the fact that
+       it applies to classes.  It is much more common to refer to this as the
+       subset relation than subclass, especially since most of the time the
+       arguments are in fact sets (and for pragmatic reasons we don't want to
+       need to use different operations for sets).  The way set.mm is set up,
+       many things are technically classes despite morally (and provably) being
+       sets, like ` 1 ` (cf. df-1
+ ~ http://us.metamath.org/mpeuni/df-1.html
+ and 1ex
+ ~ http://us.metamath.org/mpeuni/1ex.html
+ ) or ` RR ` ( cf. df-r
+ ~ http://us.metamath.org/mpeuni/df-r.html
+ and
+       reex
+ ~ http://us.metamath.org/mpeuni/reex.html
+ ).  This has to do with the fact that there are no "set
+       expressions": classes are expressions but there are only set variables
+       in set.mm (cf.
+       ~ https://us.metamath.org/downloads/grammar-ambiguity.txt ).  This is
+       why we use ` C_ ` both for subclass relations and for subset relations
+       and call it "subset".  (Contributed by NM, 8-Jan-2002.)  Revised from
+       the original definition dfss2
+ ~ http://us.metamath.org/mpeuni/dfss2.html
+ .  (Revised by GG, 15-May-2025.) $)
+    df-ss $a |- ( A C_ B <-> A. x ( x e. A -> x e. B ) ) $.
+  $}
+
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Binary relations
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( Extend wff notation to include the general binary relation predicate.
+     Note that the syntax is simply three class symbols in a row.  Since binary
+     relations are the only possible wff expressions consisting of three class
+     expressions in a row, the syntax is unambiguous.  (For an example of how
+     syntax could become ambiguous if we are not careful, see the comment in
+     cneg
+ ~ http://us.metamath.org/mpeuni/cneg.html
+ .) $)
+  wbr $a wff A R B $.
+
+
+
+
+
+$(
+###############################################################################
+  BASIC ALGEBRAIC STRUCTURES
+###############################################################################
+$)
+
+
+
+$(
+#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
+  Monoids
+#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
+$)
+
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Magmas
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
+  According to Wikipedia ("Magma (algebra)", 08-Jan-2020,
+  ~ https://en.wikipedia.org/wiki/magma_(algebra) ) "In abstract algebra, a
+  _magma_ [[...] is a basic kind of algebraic structure.  Specifically, a magma
+  consists of a set equipped with a single binary operation.  The binary
+  operation must be closed by definition but no other properties are imposed.".
+
+  Since the concept of a "binary operation" is used in different variants,
+  these differences are explained in more detail in the following:
+
+  With df-mpo
+ ~ http://us.metamath.org/mpeuni/df-mpo.html
+ , binary operations are defined by a rule, and with df-ov
+ ~ http://us.metamath.org/mpeuni/df-ov.html
+ ,
+  the value of a binary operation applied to two operands can be expressed.
+  In both cases, the two operands can belong to different sets, and the result
+  can be an element of a third set.  However, according to Wikipedia "Binary
+  operation", see ~ https://en.wikipedia.org/wiki/Binary_operation
+  (19-Jan-2020), "... a binary operation on a set ` S ` is a mapping of the
+  elements of the Cartesian product ` S X. S ` to S: ` f : S X. S --> S `.
+  Because the result of performing the operation on a pair of elements of S is
+  again an element of S, the operation is called a _closed_ binary operation on
+  S (or sometimes expressed as having the property of closure).".  To
+  distinguish this more restrictive definition (in Wikipedia and most of the
+  literature) from the general case, binary operations mapping the elements of
+  the Cartesian product ` S X. S ` are more precisely called _internal binary
+  operations_.  If, in addition, the result is also contained in the set ` S `,
+  the operation should be called _closed internal binary operation_.
+  Therefore, a "binary operation on a set ` S `" according to Wikipedia is a
+  "closed internal binary operation" in a more precise terminology.  If the
+  sets are different, the operation is explicitly called _external binary
+  operation_ (see Wikipedia ~
+  https://en.wikipedia.org/wiki/Binary_operation#External_binary_operations ).
+
+  The definition of magmas (` Mgm `, see ~ df-mgm ) concentrates on the closure
+  property of the associated operation, and poses no additional restrictions on
+  it.  In this way, it is most general and flexible.
+
+$)
+
+
+$c Hoare $.
+whoare $a wff Hoare ( A , R , B ) $.
+df-hoare $a |- ( Hoare ( A , R , B ) <-> A. s A. t ( ( s e. A /\ s R t ) -> t e. B ) ) $.
+
+  $( Unused constants to satisfy the htmldef's in the $ t comment. $)
+  $c & => \/ if- -/\ \/_ -\/ T. F. hadd cadd F/ [ / ] E* E! { | } F/_ =/= e/ _V
+    CondEq [. ]. [_ ]_ C. \ i^i u. /_\ (/) if ~P <. >. U. |^| U_ |^|_ Disj_ |->
+    Tr _I _E Po Or Fr Se We X. `' dom ran |` " o. Rel Pred Ord On Lim suc iota
+    : Fun Fn --> -1-1-> -onto-> -1-1-onto-> ` Isom iota_ oF oR [C.] _om 1st 2nd
+    supp tpos curry uncurry Undef frecs wrecs Smo recs rec seqom 1o 2o 3o 4o +o
+    .o ^o +no Er /. ^m ^pm X_ ~~ ~<_ ~< Fin finSupp fi sup inf OrdIso har ~<_*
+    CNF t++ TC R1 rank HF Scott setrecs |_| inl inr card aleph cf AC_ CHOICE
+    Fin1a Fin2 Fin3 Fin4 Fin5 Fin6 Fin7 GCH InaccW Inacc WUni wUniCl Tarski
+    Univ tarskiMap N. +N .N <N +pQ .pQ <pQ ~Q Q. 1Q /Q +Q .Q *Q <Q P. 1P +P.
+    .P. <P ~R R. 0R 1R -1R +R .R <R <RR CC RR 0 1 _i + x. <_ +oo -oo RR* < - -u
+    _Ind NN 2 3 4 5 6 7 8 9 NN0 NN0* ZZ ; ZZ>= QQ RR+ -e +e *e (,) (,] [,) [,]
+    ... ..^ |_ |^ mod == seq ^ ! _C # Word lastS ++ <" "> substr prefix splice
+    reverse repeatS cyclShift t+ t* ^r t*rec shift sgn Re Im * sqrt abs +-
+    limsup ~~> ~~>r O(1) <_O(1) sum_ prod_ FallFac RiseFac BernPoly exp _e sin
+    cos tan _pi _tau || bits sadd smul gcd lcm _lcm Prime numer denom odZ phi
+    pCnt Z[i] AP MonoAP PolyAP Ramsey #p Struct sSet Slot ndx Base |`s +g .r *r
+    Scalar .s .i TopSet le oc dist UnifSet Hom comp EuclF |`t TopOpen topGen
+    Xt_ 0g gsum Xs_ ^s ordTop RR*s "s /s qTop Xs. Moore mrCls mrInd ACS Cat Id
+    Homf comf oppCat Mono Epi Sect Inv Iso ~=c C_cat |`cat Subcat Func idFunc
+    o.func |`f Full Faith Nat FuncCat InitO TermO ZeroO domA codA Arrow HomA
+    IdA compA SetCat CatCat ExtStrCat Xc. 1stF 2ndF pairF evalF curryF uncurryF
+    DiagFunc HomF Yon ODual Proset Dirset Poset lt lub glb join meet Toset 1.
+    0. Lat CLat DLat toInc PosetRel TosetRel DirRel tail Chain +f Mgm $.
+
+  $( Unused variables to satisfy the htmldef's in the $ t comment. $)
+  $v th ta et ze si rh mu la ka w ./\ .\/ .<_ .< .+ .- .X. ./ .^ .0. .1. .|| .~
+    ._|_ .+^ .+b .(+) .* .x. .xb ., .(x) .o. .0b C D P Q S T U e f g h i j k m
+    n o E F G H I J K L M N V W X Y Z O r q p a b c d l $.

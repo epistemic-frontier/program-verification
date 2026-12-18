@@ -1,0 +1,19 @@
+$( Expected frame of the single new public theorem. Never input to verification. $)
+$c wff setvar class |- ( ) , C_ Hoare $.
+$v A B C D R s t $.
+cA $f class A $.
+cB $f class B $.
+cC $f class C $.
+cD $f class D $.
+cR $f class R $.
+vs $f setvar s $.
+vt $f setvar t $.
+${
+  $d s A $.  $d s B $.  $d s C $.  $d s D $.  $d s R $.
+  $d t A $.  $d t B $.  $d t C $.  $d t D $.  $d t R $.
+  $d s t $.
+  hoare-conseq.1 $e |- A C_ B $.
+  hoare-conseq.2 $e |- C C_ D $.
+  hoare-conseq.3 $e |- Hoare ( B , R , C ) $.
+  hoare-conseq $a |- Hoare ( A , R , D ) $.
+$}

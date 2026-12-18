@@ -45,6 +45,7 @@ $$
 - 失败见证：给 `while` 加终止性却没有变体，或把总正确性当成部分正确性；忽略“正常结束”把 `return` 之后的语句也算作执行。两者都在 v0 的适用边界中排除。
 - 完成条件：定义和规则在固定理论下有机器重放的证明；至少有一个 `imp-int-v0` 程序得到结论为 `Hoare(P, C, Q)` 的定理，并有错程序、错规则和旧证明的负对照。
 - PV-003 的翻译正确性仍是独立的开放义务；没有它，定理只关于 `imp-int-v0`，还不是关于 Python 源码的结论。
+- 已有抽象的 Hoare 定义与后果规则，见 PV-007；`imp-int-v0` 的 `Run` 与具体规则仍未接上。
 
 ## PV-005　Programming from Specifications 的入门例题
 
@@ -64,3 +65,14 @@ $$
 - 当前证据：`tests/test_imp.py` 在有限输入上求值四个例题的 VC；改坏分支的 `max2` 被 VC 拒绝；没有 invariant 的循环被解析器拒绝；可执行语义与示例结果对照。
 - 开放：这是未验证的参考模型，不是 Metamath 定理；VC 生成器的 soundness、翻译正确性和终止性证明都未做；`variant` 目前只被解析，未生成终止义务。
 - 下一步：在 Metamath 里定义与它同形的状态、`Run`、`Hoare`，先证一个分支或顺序规则；或先证 VC 生成器在有限片段上的 soundness。
+
+## PV-007　Hoare 关系层的第一个机器检查规则
+
+**当前状态**　`hoare-conseq` 已由 mmverify 重放；尚未接到 `imp-int-v0`。
+
+- [proofs/hoare.mm](../proofs/hoare.mm)：从固定 set.mm 前缀抽取的完整片段（29 个 `$a`、208 个 `$p`），新增定义
+  `Hoare ( P , R , Q ) ≡ ∀s ∀t. ( s ∈ P ∧ s R t ) → t ∈ Q`
+  和定理 `hoare-conseq`：`A ⊆ B`、`C ⊆ D`、`Hoare(B,R,C)` 推出 `Hoare(A,R,D)`。
+- 证据：`harness/hoare_check.py` 用 mmverify 重放并通过 `hoare.axioms.policy` / `hoare.exports.policy` 审计（29 个公理框架、1 个导出）；`tests/test_hoare_theory.py` 还检查损坏的证明会导致重放失败。
+- 尚未做：与 `State`、`Run`、`imp-int-v0` 相接；赋值、顺序、条件、循环规则；`vc_sound`；任何 Python 源码级结论。
+- 下一步：在同一个抽取理论里定义状态/转移关系，或先把已经证出的后果规则和抽象关系用于一个具体程序的分支规则。

@@ -25,6 +25,28 @@ metamath 'read "build/examples.mm"' 'verify proof *' 'show trace_back hseq /axio
 
 Inspect the full diagnostics. The tested C verifier can print a completion message after a proof error. Do not accept output containing an error. The two declaration-only policy files in [harness/policy](../harness/policy) are for auditing, never part of the database.
 
+## Hoare relation layer · 2026-12-18
+
+[hoare.mm](hoare.mm) is a self-contained extraction from the same pinned set.mm
+commit (prefix through the magma section, file-split marker comments removed).
+It adds the syntax `Hoare`, the definition `df-hoare` and the theorem
+`hoare-conseq`, then keeps the 29 `$a` and 208 `$p` closure needed for them.
+It does not depend on the smaller `set-logic.mm` slice; it uses the set-theoretic
+part of set.mm. The two declaration-only manifests are
+[hoare.axioms.policy](../harness/policy/hoare.axioms.policy) and
+[hoare.exports.policy](../harness/policy/hoare.exports.policy).
+
+```text
+Hoare ( P , R , Q ) ≡ ∀s ∀t. ( s ∈ P ∧ s R t ) → t ∈ Q
+A ⊆ B   C ⊆ D   Hoare ( B , R , C )  ⊢  Hoare ( A , R , D )
+```
+
+The extraction and the proof were checked with mmverify
+(`uv run --locked python -m harness.hoare_check`) and with metamath-exe
+`verify proof *`. This is only a relation-level Hoare rule; nothing here yet
+ties it to the `imp-int-v0` state or execution relation in
+`program_verification/imp.py`.
+
 ## Initial replay · 2026-12-13
 
 With CPython 3.12.16 and ProofScaffold 0.0.15, the initial `build/examples.mm` had SHA-256

@@ -42,4 +42,6 @@ The current design note for the next step, a Hoare layer over a small core langu
 
 The first small examples adapted from Morgan's *Programming from Specifications* are in [examples/pfs](examples/pfs/README.md).
 
+The first machine-checked Hoare result (a relation-level consequence rule) is in [proofs/hoare.mm](proofs/hoare.mm); replay it with `uv run --locked python -m harness.hoare_check`.
+
 [Proof sources and attribution](proofs/README.md) explain the fixed set.mm dependencies. [AGENTS.md](AGENTS.md) is the starting point for contributors working with agents.
