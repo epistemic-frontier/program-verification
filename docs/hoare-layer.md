@@ -19,20 +19,23 @@ Hoare(P, C, Q)  ≡  ∀s t. P(s) ∧ Run(C, s, t) → Q(t)
 
 最后由 Metamath 检查的定理，结论应当直接是 `Hoare(P, C, Q)`。只证明一个叫 VC 的公式、再由人相信它对应程序，只是测试，不是证明。
 
-## 核心语言 `imp-bool-v0`
+## 核心语言 `imp-int-v0`
 
-不直接把 Python 语法嵌入 Metamath。先固定一个语言无关的核：
+不直接把 Python 语法嵌入 Metamath。PFS 例题以整数和比较为主，第一版核采用整数
+片段（布尔值只作为条件，不作为变量）：
 
 ```text
-e ::= x | true | false | ¬ e | e1 ∧ e2
+e ::= x | n | -e | e1 + e2 | e1 - e2 | e1 * e2 | e1 // e2 | e1 % e2 | f(e...)
+b ::= true | false | ¬b | b1 ∧ b2 | b1 ∨ b2 | e1 < e2 | e1 <= e2 | ...
 c ::= skip | x := e | c1 ; c2
-    | if e then c1 else c2
-    | while e do c
+    | if b then c1 else c2
+    | while b do c
 ```
 
-- 状态是固定有限变量集合到 `{true, false}` 的函数；表达式总是有定义、无副作用。
+- 状态是固定有限变量集合到整数的函数；`//`、`%` 按 Python 的 floor 语义，除数为零不在正常执行之中。
+- `f` 只是规格里的纯数学函数（如 `fact`），不是程序调用。函数体先规范化为单出口。
 - `Run` 是正常结束的大步关系；`while` 的语义取最小归纳关系，发散没有推导。
-- 开始只有布尔变量和这些构造。整数、函数调用、异常、`return`、容器、对象都后加。
+- 开始只有整数变量和这些构造。函数调用、异常、提前 `return`、容器、对象都后加。
 - Python 只负责把受限片段翻译成核程序。翻译正确性（PV-003）是独立的义务。
 
 先要核程序语言，是因为 Hoare 规则只依赖程序的构造与语义。把 Python 的赋值、分支、循环翻译到核，可以把 Python 语义的复杂性和程序逻辑分开；同一个核以后也可以接别的前端。
@@ -77,14 +80,22 @@ Hoare 层不应只有规则。还需要一个只对带标注程序定义的 VC �
 
 ## 推进顺序
 
-1. 固定 `imp-bool-v0` 的语法、状态和 `Run` 语义；确定语义基础。
+1. 固定 `imp-int-v0` 的语法、状态和 `Run` 语义；确定语义基础。
 2. 在 Metamath 证明 `Hoare` 的定义和最少规则：后果、顺序、条件、循环、赋值。赋值依赖状态函数及更新，可能最后才做。
 3. 接 PV-003：证明受支持的 Python 片段到核程序的翻译保持语义。
 4. 做一个从源码到 `Hoare(P, C, Q)` 的竖直切片（例如带循环的 `sum_to_n`），由 proof-producing VCG 产生最终定理；加入错程序、错翻译、缺变量约束和旧证明的负对照。
 5. 之后再加契约解析、自动证明和更多语言构造。堆和可变对象以后另设 separation logic 层，不在 v0。
 
+## 已有的可执行参考模型
+
+`program_verification/imp.py` 有 `imp-int-v0` 的 AST、可执行语义和部分正确性的
+VC 生成；`program_verification/frontend.py` 从当前 PFS 例题的 Python 源码读取
+函数、decorator 规格和循环标注，产生同样的 AST 和 `pre → vc(body, post)`。
+`tests/test_imp.py` 只在有限输入上求值 VC，并检测一个改坏的分支；这不是
+Metamath 证明，也没有证明 VC 生成器的 soundness。
+
 ## 现在不宣称
 
-- 还没有定义 `imp-bool-v0` 的语义，没有证明 `vc_sound`，也没有完成 PV-003；
+- Python 参考模型已经实现，但没有在 Metamath 里定义 `imp-int-v0` 的语义，没有证明 `vc_sound`，也没有完成 PV-003；
 - `contracts.py` 没有解析规格、没有产生任何形式义务；
 - 本草案只给方向，不构成已经重放的 Metamath 结果。

@@ -39,12 +39,12 @@ $$
 
 **当前状态**　开放；设计草案见 [docs/hoare-layer.md](../docs/hoare-layer.md)。
 
-- 目标：固定 `imp-bool-v0` 的状态、正常结束关系 `Run` 和语义定义
+- 目标：固定 `imp-int-v0` 的状态、正常结束关系 `Run` 和语义定义
   `Hoare(P, C, Q) ≡ ∀s t. P(s) ∧ Run(C, s, t) → Q(t)`；先把跳过、顺序、条件、循环、后果等规则证成 Metamath 定理。只做部分正确性，终止与异常另列。
 - 当前 `set-logic.mm` 的 21 条框架只有命题/一阶谓词逻辑。状态函数、布尔值等需要新的、单独评审的理论输入；不能把新定义当作现有框架的推论。
 - 失败见证：给 `while` 加终止性却没有变体，或把总正确性当成部分正确性；忽略“正常结束”把 `return` 之后的语句也算作执行。两者都在 v0 的适用边界中排除。
-- 完成条件：定义和规则在固定理论下有机器重放的证明；至少有一个 `imp-bool-v0` 程序得到结论为 `Hoare(P, C, Q)` 的定理，并有错程序、错规则和旧证明的负对照。
-- PV-003 的翻译正确性仍是独立的开放义务；没有它，定理只关于 `imp-bool-v0`，还不是关于 Python 源码的结论。
+- 完成条件：定义和规则在固定理论下有机器重放的证明；至少有一个 `imp-int-v0` 程序得到结论为 `Hoare(P, C, Q)` 的定理，并有错程序、错规则和旧证明的负对照。
+- PV-003 的翻译正确性仍是独立的开放义务；没有它，定理只关于 `imp-int-v0`，还不是关于 Python 源码的结论。
 
 ## PV-005　Programming from Specifications 的入门例题
 
@@ -54,3 +54,13 @@ $$
 - 覆盖：两个分支（`max2`、`absolute`）、一个简单循环（`factorial`）、一个带不变量和变体的整数平方根（`isqrt`）。它们使用 `@requires`、`@ensures`、`invariant`、`variant` 的元数据表面。
 - 当前证据：`tests/test_pfs_examples.py` 在有限输入上与 Python 语义/数学定义对照；规格字符串未解析，未产生形式义务，也未由 Metamath 检查。
 - 下一步：将 `max2`/`absolute` 作为最简单的分支目标，待 `imp-int` 语义与 Hoare 层可用后给出 `Hoare(P, C, Q)` 定理；先不做数组和堆。
+
+## PV-006　`imp-int-v0` 参考语义与 VC 生成
+
+**当前状态**　Python 参考模型、前端和有限求值测试已加入；未形式化。
+
+- `program_verification/imp.py`：整数片段 `imp-int-v0` 的表达式/语句 AST、可执行语义、部分正确性的 `vc(statement, post)`。
+- `program_verification/frontend.py`：从 PFS 例题的受限 Python 源码读取函数、decorator 规格和循环标注，输出 `pre → vc(body, post)`。不 import/执行目标模块。
+- 当前证据：`tests/test_imp.py` 在有限输入上求值四个例题的 VC；改坏分支的 `max2` 被 VC 拒绝；没有 invariant 的循环被解析器拒绝；可执行语义与示例结果对照。
+- 开放：这是未验证的参考模型，不是 Metamath 定理；VC 生成器的 soundness、翻译正确性和终止性证明都未做；`variant` 目前只被解析，未生成终止义务。
+- 下一步：在 Metamath 里定义与它同形的状态、`Run`、`Hoare`，先证一个分支或顺序规则；或先证 VC 生成器在有限片段上的 soundness。

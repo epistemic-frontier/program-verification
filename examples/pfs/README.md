@@ -20,13 +20,16 @@
 ## 现在的状态
 
 - 函数可执行；`tests/test_pfs_examples.py` 对它们做有限输入对照。
-- `@requires`、`@ensures` 和循环标记目前只是 `program_verification/contracts.py`
-  里的元数据，还没有规格表达式解析器，也没有 Hoare 证明。
-- 这些例题是 [PV-004](../../harness/tasks.md) 的目标程序；在 `imp-int` 的语义和
-  Hoare 层可用之前，它们只提供测试与 demo，不提供程序级结论。
+- `@requires`、`@ensures` 和循环标记仍只是 `program_verification/contracts.py`
+  里的元数据；`program_verification/frontend.py` 会从源码 AST 重新读取它们，
+  翻译成 `imp-int-v0`，并由 `program_verification/imp.py` 生成
+  `pre → vc(body, post)`。现在只有有限输入上的 VC 求值，没有 Hoare 证明。
+- 这些例题是 [PV-004](../../harness/tasks.md) 和 PV-006 的目标程序；它们只提供
+  测试与 demo，不提供程序级结论。
 
 运行：
 
 ```sh
 uv run --locked python -m unittest tests.test_pfs_examples -v
+uv run --locked python -m unittest tests.test_imp -v
 ```

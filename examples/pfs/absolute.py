@@ -10,5 +10,7 @@ from program_verification.contracts import ensures
 @ensures("result >= 0 and (result == y or result == -y)")
 def absolute(y: int) -> int:
     if y < 0:
-        return -y
-    return y
+        result = -y
+    else:
+        result = y
+    return result
