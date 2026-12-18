@@ -38,4 +38,6 @@ The two arguments must be exact built-in booleans. The desired result is their c
 
 A successful run writes `build/examples.mm` and `build/evidence.json`. Keep the receipt with its matching bytes. This is a single-verifier replay. It grants neither a ProofScaffold release verdict nor program certification.
 
+The current design note for the next step, a Hoare layer over a small core language, is [docs/hoare-layer.md](docs/hoare-layer.md).
+
 [Proof sources and attribution](proofs/README.md) explain the fixed set.mm dependencies. [AGENTS.md](AGENTS.md) is the starting point for contributors working with agents.

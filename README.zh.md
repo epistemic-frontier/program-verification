@@ -38,4 +38,6 @@ uv run --locked python -m unittest discover -s tests -v
 
 成功重放产生 `build/examples.mm` 和 `build/evidence.json`。记录包含输入、证明文件、定理陈述和契约的摘要。当前只做单验证器重放，未作 ProofScaffold 发布验收或程序级认证。
 
+下一步 Hoare 层的设计草案见 [docs/hoare-layer.md](docs/hoare-layer.md)。
+
 下一步见[研究任务](harness/tasks.md)。[证明来源](proofs/README.md)列出固定的 set.mm 片段及其提取方式。
